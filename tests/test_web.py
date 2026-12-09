@@ -20,7 +20,7 @@ def test_health_and_dashboard(tmp_path):
     assert health.json()["status"] == "ok"
     root = client.get("/")
     assert root.status_code == 200
-    assert "CommercePulse AI" in root.text
+    assert "AdForge" in root.text
     assert 'dir="ltr"' in root.text  # RTL/LTR toggle present in the page
 
 

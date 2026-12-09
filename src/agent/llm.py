@@ -44,7 +44,7 @@ class AnthropicLLM(_AsyncMixin):
         message = self._client.messages.create(
             model=self._model,
             max_tokens=1024,
-            system=system or "You are CommercePulse AI, an e-commerce marketing agent.",
+            system=system or "You are AdForge, an e-commerce marketing agent.",
             messages=[{"role": "user", "content": prompt}],
         )
         return "".join(
@@ -75,7 +75,7 @@ class OpenAILLM(_AsyncMixin):
                 {
                     "role": "system",
                     "content": system
-                    or "You are CommercePulse AI, an e-commerce marketing agent.",
+                    or "You are AdForge, an e-commerce marketing agent.",
                 },
                 {"role": "user", "content": prompt},
             ],
@@ -99,7 +99,7 @@ class OllamaLLM(_AsyncMixin):
             model=self._model,
             messages=[
                 {"role": "system",
-                 "content": system or "You are CommercePulse AI, an e-commerce marketing agent."},
+                 "content": system or "You are AdForge, an e-commerce marketing agent."},
                 {"role": "user", "content": prompt},
             ],
         )

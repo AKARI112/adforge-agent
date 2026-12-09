@@ -6,7 +6,7 @@ from pathlib import Path
 
 import typer
 
-from agent.engine import CommercePulseAgent
+from agent.engine import AdForgeAgent
 from agents.optimizer import optimize
 from agents.orchestrator import run_campaign
 from config import Settings
@@ -15,7 +15,7 @@ from models.schemas import BrandKit, ProductBrief
 from storage.db import CampaignStore
 from tools.brand_memory import BrandMemory, BrandProfile
 
-app = typer.Typer(help="CommercePulse AI — autonomous e-commerce & marketing agent")
+app = typer.Typer(help="AdForge — autonomous e-commerce & marketing agent")
 brand_app = typer.Typer(help="Manage saved brand profiles")
 app.add_typer(brand_app, name="brand")
 
@@ -29,7 +29,7 @@ def run(
     export: bool = typer.Option(False, "--export", help="Export Markdown+JSON bundle to outputs/"),
 ) -> None:
     """Run the full agent loop on a product and print structured JSON."""
-    agent = CommercePulseAgent()
+    agent = AdForgeAgent()
     result = agent.run(
         product_name=product_name,
         description=description,

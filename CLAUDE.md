@@ -1,4 +1,4 @@
-# CLAUDE.md — CommercePulse AI
+# CLAUDE.md — AdForge
 
 Architecture: `src/agent` (original tool loop + LLM providers incl. Ollama),
 `src/agents` (strategist/creative/critic/orchestrator/optimizer),

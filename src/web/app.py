@@ -1,4 +1,4 @@
-"""FastAPI backend serving the CommercePulse dashboard and REST API."""
+"""FastAPI backend serving the AdForge dashboard and REST API."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -7,7 +7,7 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse, PlainTextResponse, Response
 from pydantic import BaseModel, Field
 
-from agent.engine import CommercePulseAgent
+from agent.engine import AdForgeAgent
 from agents.optimizer import optimize
 from agents.orchestrator import run_campaign
 from config import Settings
@@ -62,15 +62,15 @@ def create_app(
 ) -> FastAPI:
     settings = settings or Settings.from_env()
     memory = BrandMemory(db_path or settings.db_path)
-    agent = CommercePulseAgent(settings=settings, brand_memory=memory)
+    agent = AdForgeAgent(settings=settings, brand_memory=memory)
     outputs = Path(output_dir) if output_dir else settings.outputs_path
     store = CampaignStore(db_path or settings.db_path)
 
-    app = FastAPI(title="CommercePulse AI", version="0.1.0")
+    app = FastAPI(title="AdForge", version="0.1.0")
 
     @app.get("/health")
     def health() -> dict:
-        return {"status": "ok", "service": "commercepulse-agent", "provider": agent.llm.name}
+        return {"status": "ok", "service": "adforge-agent", "provider": agent.llm.name}
 
     @app.get("/")
     def index() -> FileResponse:

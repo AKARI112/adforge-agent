@@ -1,13 +1,13 @@
 import json
 
-from agent.engine import CommercePulseAgent
+from agent.engine import AdForgeAgent
 from agent.llm import MockLLM, get_llm_provider
 from config import Settings
 from tools.brand_memory import BrandMemory
 
 
 def _agent(tmp_path):
-    return CommercePulseAgent(
+    return AdForgeAgent(
         settings=Settings(llm_provider="mock"),
         brand_memory=BrandMemory(tmp_path / "brand_memory.db"),
     )

@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "commercepulse-agent"
+name = "adforge-agent"
 version = "0.1.0"
-description = "Autonomous E-Commerce & Marketing Operations AI Agent with Bilingual Support, Web Dashboard, and MCP Server"
+description = "Multi-agent AI marketing automation studio with evaluator-optimizer ad compliance, bilingual SVG creative generation, ROAS optimization, and MCP integration"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
@@ -30,8 +30,8 @@ dependencies = [
 dev = ["pytest==8.3.4", "httpx==0.28.1", "pytest-asyncio==0.24.0", "ruff==0.8.4"]
 
 [project.scripts]
-commercepulse = "cli:app"
-commercepulse-mcp = "mcp_server:main"
+adforge = "cli:app"
+adforge-mcp = "mcp_server:main"
 
 [tool.setuptools]
 package-dir = { "" = "src" }

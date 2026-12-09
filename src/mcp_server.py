@@ -1,4 +1,4 @@
-"""MCP stdio server exposing CommercePulse tools to Claude Code / MCP clients.
+"""MCP stdio server exposing AdForge tools to Claude Code / MCP clients.
 
 Uses the official ``mcp`` Python SDK (FastMCP). Run with:
     PYTHONPATH=src python -m mcp_server
@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from mcp.server.fastmcp import FastMCP
 
-from agent.engine import CommercePulseAgent
+from agent.engine import AdForgeAgent
 from agents.critic import audit_variants
 from agents.optimizer import optimize
 from agents.orchestrator import run_campaign
@@ -20,7 +20,7 @@ from tools.campaign_generator import generate_campaign as _legacy_campaign
 from tools.export_bundle import export_bundle
 from tools.product_analyzer import analyze_product
 
-mcp = FastMCP("commercepulse")
+mcp = FastMCP("adforge")
 _settings = Settings.from_env()
 _memory = BrandMemory(_settings.db_path)
 _store = CampaignStore(_settings.db_path)
@@ -84,7 +84,7 @@ def run_agent_tool(
     export: bool = False,
 ) -> dict:
     """Run the full agent loop (Plan -> Tools -> Self-Critique -> Final)."""
-    agent = CommercePulseAgent(settings=_settings, brand_memory=_memory)
+    agent = AdForgeAgent(settings=_settings, brand_memory=_memory)
     return agent.run(
         product_name=product_name,
         description=description,

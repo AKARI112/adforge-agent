@@ -17,7 +17,7 @@ from tools.export_bundle import export_bundle
 from tools.product_analyzer import analyze_product
 
 
-class CommercePulseAgent:
+class AdForgeAgent:
     def __init__(
         self,
         settings: Settings | None = None,
@@ -106,7 +106,7 @@ class CommercePulseAgent:
         campaign = generate_campaign(analysis, brand)
         llm_note = self.llm.complete(
             f"Summarise the campaign angle for {product_name} in one sentence.",
-            system="You are CommercePulse AI, an e-commerce marketing agent.",
+            system="You are AdForge, an e-commerce marketing agent.",
         )
         log(3, "campaign_generator", "ok",
             f"{len(campaign['ads'])} ads, {len(campaign['video_scripts'])} "

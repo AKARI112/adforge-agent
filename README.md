@@ -1,13 +1,14 @@
-# CommercePulse AI (`commercepulse-agent`)
+# AdForge (`adforge-agent`)
 
-[![CI](https://github.com/AKARI112/commercepulse-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/AKARI112/commercepulse-agent/actions/workflows/ci.yml)
+[![CI](https://github.com/AKARI112/adforge-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/AKARI112/adforge-agent/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-An autonomous e-commerce & marketing operations AI agent that helps online
-stores analyze products, research market angles, store brand identity
-guidelines, and generate high-converting **bilingual (Arabic & English)**
-product listings, ad copy, and short-form video scripts.
+**AdForge** is an autonomous multi-agent marketing automation & ad campaign
+studio that turns a brand kit and product brief into ready-to-launch,
+policy-checked, multi-platform ad campaigns in **English and Arabic (RTL)** —
+with programmatic SVG ad creatives, AI image/video prompt packs, bulk export
+spreadsheets, and post-launch ROAS/CTR optimization loops.
 
 It runs fully offline in mock mode (`LLM_PROVIDER=mock`, the default), and can
 use **Anthropic Claude**, **OpenAI / Codex-compatible**, or local **Ollama** providers via `.env`.
@@ -17,7 +18,7 @@ UTM links, Meta/Google bulk CSV + ZIP exports, and a ROAS/CTR performance optimi
 
 ## ملخص بالعربية
 
-**CommercePulse AI** وكيل ذكاء اصطناعي مستقل لعمليات التجارة الإلكترونية
+**AdForge** وكيل ذكاء اصطناعي مستقل لعمليات التجارة الإلكترونية
 والتسويق. يحلّل المنتجات (التموضع، نقاط القوة، شرائح الأسعار، وآلام العملاء)،
 ويحفظ هوية علامتك التجارية (النبرة، الجمهور، الكلمات الممنوعة، الأسلوب
 البصري) في قاعدة بيانات SQLite محلية، ثم يولّد أوصاف منتجات محسّنة لمحركات
@@ -72,7 +73,7 @@ flowchart TD
 ## Project structure
 
 ```text
-commercepulse-agent/
+adforge-agent/
 ├── pyproject.toml
 ├── requirements.txt
 ├── .env.example
@@ -101,8 +102,8 @@ commercepulse-agent/
 Requires Python 3.11+.
 
 ```bash
-git clone <your-repo-url> commercepulse-agent
-cd commercepulse-agent
+git clone <your-repo-url> adforge-agent
+cd adforge-agent
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -208,11 +209,11 @@ configuration (adjust the absolute path):
 ```json
 {
   "mcpServers": {
-    "commercepulse": {
-      "command": "/absolute/path/to/commercepulse-agent/.venv/bin/python",
+    "adforge": {
+      "command": "/absolute/path/to/adforge-agent/.venv/bin/python",
       "args": ["-m", "mcp_server"],
       "env": {
-        "PYTHONPATH": "/absolute/path/to/commercepulse-agent/src",
+        "PYTHONPATH": "/absolute/path/to/adforge-agent/src",
         "LLM_PROVIDER": "mock"
       }
     }
