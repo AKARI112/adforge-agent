@@ -1,0 +1,198 @@
+{
+  "_meta": {
+    "file": "brand_kit_bilingual.json",
+    "version": "1.1.0",
+    "type": "template",
+    "purpose_ar": "قالب هوية علامة تجارية ثنائي اللغة لأي مستخدم للوكيل. استبدل كل قيمة بين قوسين (مثل: اسم متجرك) بقيم متجرك الحقيقية قبل الاستخدام.",
+    "purpose_en": "Bilingual brand identity template for any user of the agent. Replace every value in parentheses (e.g. Your Store Name) with your store's real values before use.",
+    "agent_fields_ar": "الحقول الستة الأولى في الأعلى هي التي يقرأها الوكيل ويحفظها في ذاكرة العلامة، وبقية الأقسام مرجع موسع للهوية والتسويق. ملف design.md هو النسخة البشرية المقروءة للهوية البصرية.",
+    "agent_fields_en": "The first six top-level fields are what the agent reads and stores in brand memory; the rest is an extended identity/marketing reference. design.md is the human-readable visual identity companion."
+  },
+  "brand_name": "(اسم متجرك) | (Your Store Name)",
+  "tone": "(نبرة علامتك: مثال ودودة وواثقة وفاخرة، أو شبابية ومرحة) | (Your brand tone: e.g. warm, confident and premium, or youthful and playful)",
+  "target_audience": "(جمهورك المستهدف: العمر والجنس والبلد والاهتمامات) | (Your target audience: age, gender, country, interests)",
+  "forbidden_words": [
+    "cheap",
+    "miracle",
+    "guaranteed results",
+    "100% effective",
+    "رخيص",
+    "معجزة",
+    "نتائج مضمونة",
+    "فعّال 100%",
+    "(أضف كلماتك الممنوعة هنا)"
+  ],
+  "visual_style": "(أسلوبك البصري: الألوان والخلفيات والإضاءة وطريقة تصوير المنتجات) | (Your visual style: colors, backgrounds, lighting, product photography)",
+  "language": "bilingual",
+  "identity": {
+    "brand_name_ar": "(اسم متجرك بالعربية)",
+    "brand_name_en": "(Your store name in English)",
+    "tagline_ar": "(شعارك اللفظي بالعربية)",
+    "tagline_en": "(Your tagline in English)",
+    "industry_ar": "(مجال متجرك)",
+    "industry_en": "(Your store's industry)",
+    "market_ar": "(السوق المستهدف: البلد أو المنطقة)",
+    "market_en": "(Target market: country or region)",
+    "positioning_ar": "(تموضع علامتك: ما الذي يميزك عن المنافسين في جملة واحدة)",
+    "positioning_en": "(Your positioning: what sets you apart from competitors in one sentence)",
+    "brand_values_ar": [
+      "(قيمة 1)",
+      "(قيمة 2)",
+      "(قيمة 3)"
+    ],
+    "brand_values_en": [
+      "(Value 1)",
+      "(Value 2)",
+      "(Value 3)"
+    ],
+    "unique_selling_points_ar": [
+      "(نقطة قوة 1)",
+      "(نقطة قوة 2)",
+      "(نقطة قوة 3)"
+    ],
+    "unique_selling_points_en": [
+      "(USP 1)",
+      "(USP 2)",
+      "(USP 3)"
+    ]
+  },
+  "audience": {
+    "primary_ar": "(وصف جمهورك الأساسي بالتفصيل)",
+    "primary_en": "(Detailed description of your primary audience)",
+    "pain_points_ar": [
+      "(مشكلة يعاني منها عميلك 1)",
+      "(مشكلة 2)",
+      "(مشكلة 3)"
+    ],
+    "pain_points_en": [
+      "(Customer pain point 1)",
+      "(Pain point 2)",
+      "(Pain point 3)"
+    ],
+    "buying_triggers_ar": [
+      "(محفز شراء 1: خصم أول طلب / شحن مجاني / ضمان إرجاع)",
+      "(محفز 2)"
+    ],
+    "buying_triggers_en": [
+      "(Buying trigger 1: first-order discount / free shipping / returns guarantee)",
+      "(Trigger 2)"
+    ]
+  },
+  "voice_and_tone": {
+    "personality_ar": [
+      "(صفة 1)",
+      "(صفة 2)",
+      "(صفة 3)"
+    ],
+    "personality_en": [
+      "(Trait 1)",
+      "(Trait 2)",
+      "(Trait 3)"
+    ],
+    "do_ar": [
+      "(قاعدة كتابة تريد الالتزام بها 1)",
+      "(قاعدة 2)"
+    ],
+    "do_en": [
+      "(Writing rule to follow 1)",
+      "(Rule 2)"
+    ],
+    "dont_ar": [
+      "(أسلوب ممنوع 1)",
+      "(أسلوب ممنوع 2)"
+    ],
+    "dont_en": [
+      "(Style to avoid 1)",
+      "(Style to avoid 2)"
+    ],
+    "example_phrases_ar": [
+      "(عبارة تمثل صوت علامتك بالعربية)"
+    ],
+    "example_phrases_en": [
+      "(A phrase that represents your brand voice in English)"
+    ]
+  },
+  "visual_identity": {
+    "colors": {
+      "primary": "(#000000)",
+      "primary_name_ar": "(اسم اللون الأساسي)",
+      "primary_name_en": "(Primary color name)",
+      "secondary": "(#000000)",
+      "secondary_name_ar": "(اسم اللون الثانوي)",
+      "secondary_name_en": "(Secondary color name)",
+      "background": "(#FFFFFF)",
+      "background_name_ar": "(لون الخلفية)",
+      "background_name_en": "(Background color)",
+      "text": "(#000000)"
+    },
+    "fonts": {
+      "arabic": "(خطك العربي)",
+      "english": "(Your English font)",
+      "headings_ar": "(خط العناوين بالعربية)",
+      "headings_en": "(Headings font in English)"
+    },
+    "photography_ar": "(أسلوب تصوير منتجاتك: الإضاءة والخلفيات والزوايا)",
+    "photography_en": "(Your product photography style: lighting, backgrounds, angles)",
+    "logo_usage_ar": "(قواعد استخدام شعارك: المساحة الآمنة والخلفيات المسموحة)",
+    "logo_usage_en": "(Your logo usage rules: clear space and allowed backgrounds)"
+  },
+  "messaging": {
+    "core_message_ar": "(رسالتك الأساسية في جملة واحدة)",
+    "core_message_en": "(Your core message in one sentence)",
+    "calls_to_action_ar": [
+      "اطلب الآن",
+      "(دعوة إجراء أخرى)"
+    ],
+    "calls_to_action_en": [
+      "Order now",
+      "(Another call to action)"
+    ],
+    "seo_keywords_ar": [
+      "(كلمة مفتاحية 1)",
+      "(كلمة مفتاحية 2)"
+    ],
+    "seo_keywords_en": [
+      "(Keyword 1)",
+      "(Keyword 2)"
+    ],
+    "hashtags": [
+      "#(هاشتاق_علامتك)",
+      "#(YourBrandHashtag)"
+    ]
+  },
+  "channels": {
+    "primary": [
+      "(قناة 1: TikTok / Instagram / Meta Ads)",
+      "(قناة 2)"
+    ],
+    "content_pillars_ar": [
+      "(ركيزة محتوى 1)",
+      "(ركيزة محتوى 2)"
+    ],
+    "content_pillars_en": [
+      "(Content pillar 1)",
+      "(Content pillar 2)"
+    ],
+    "video_style_ar": "(أسلوب فيديوهاتك: المدة والهوك والترجمة على الشاشة)",
+    "video_style_en": "(Your video style: length, hook, on-screen captions)"
+  },
+  "operations": {
+    "currency": "(عملتك: SAR / USD / ...)",
+    "shipping_ar": "(سياسة الشحن: المدة والتكلفة وحد الشحن المجاني)",
+    "shipping_en": "(Shipping policy: duration, cost, free-shipping threshold)",
+    "returns_ar": "(سياسة الإرجاع والاستبدال)",
+    "returns_en": "(Returns and exchange policy)",
+    "support_hours_ar": "(ساعات دعم العملاء)",
+    "support_hours_en": "(Customer support hours)"
+  },
+  "compliance": {
+    "rules_ar": [
+      "(قاعدة امتثال 1: ادعاءات ممنوعة أو إفصاح إعلاني)",
+      "(قاعدة 2)"
+    ],
+    "rules_en": [
+      "(Compliance rule 1: prohibited claims or ad disclosure)",
+      "(Rule 2)"
+    ]
+  }
+}

@@ -19,6 +19,26 @@ use **Anthropic Claude** or **OpenAI / Codex-compatible** providers via `.env`.
 OpenAI عبر ملف `.env`. يتضمن لوحة تحكم ويب تدعم العربية (RTL) والإنجليزية
 (LTR)، وواجهة سطر أوامر، وخادم MCP للربط مع Claude Code.
 
+## Brand identity templates | قوالب هوية العلامة
+
+Two ready-to-fill bilingual templates ship with the project. Replace every
+value in parentheses — e.g. `(اسم متجرك)` / `(Your Store Name)` — with your
+store's real values:
+
+- **`brand_kit_bilingual.json`** — the machine-readable brand kit the agent
+  reads directly (brand name, tone, target audience, forbidden words, visual
+  style, language) plus extended identity, messaging, channel, operations,
+  and compliance sections. Pass it as `brand_profile` when running the agent,
+  or save it through the dashboard/CLI.
+- **`design.md`** — the human-readable visual identity guide for you and your
+  designer: colors, typography, logo rules, product photography, and social
+  design sizes. Keep both files in sync when your identity changes.
+
+يأتي المشروع مع قالبين ثنائيي اللغة جاهزين للتعبئة: استبدل كل قيمة بين
+قوسين مثل `(اسم متجرك)` بقيم متجرك الحقيقية. ملف `brand_kit_bilingual.json`
+هو نسخة الوكيل التي يقرأها آليًا، وملف `design.md` هو مرجع الهوية البصرية
+المقروء لك ولمصممك.
+
 ## Architecture
 
 ```mermaid
