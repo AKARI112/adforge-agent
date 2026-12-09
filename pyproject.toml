@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "adforge-agent"
-version = "0.1.0"
-description = "Multi-agent AI marketing automation studio with evaluator-optimizer ad compliance, bilingual SVG creative generation, ROAS optimization, and MCP integration"
+version = "2.0.0"
+description = "Multi-agent bilingual (EN/AR RTL) AI marketing automation studio with compliance Critic, SVG v2 creative engine, closed-loop ROAS optimizer, FastAPI SSE Studio, CLI, and MCP server"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
@@ -35,9 +35,14 @@ adforge-mcp = "mcp_server:main"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
+py-modules = ["cli", "config", "mcp_server"]
+include-package-data = true
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+web = ["static/*", "static/index.html"]
 
 [tool.ruff]
 line-length = 140

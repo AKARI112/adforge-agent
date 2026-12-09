@@ -4,11 +4,15 @@ __pycache__/
 .venv/
 venv/
 *.db
+*.db-wal
+*.db-shm
+*.sqlite*
+data/
 outputs/
+exports/
 .pytest_cache/
+.ruff_cache/
 *.egg-info/
 dist/
 build/
 .DS_Store
-exports/
-*.sqlite*

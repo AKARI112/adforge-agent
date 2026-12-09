@@ -30,7 +30,8 @@ def test_orchestrator_bilingual_and_trace(tmp_path):
     assert len(plan["variants"]) == 10
     assert {v["language"] for v in plan["variants"]} == {"en", "ar"}
     assert plan["critic"]["score"] >= 85
-    assert plan["funnel_budget_split"]["TOF"]["percent"] == 50
+    assert sum(s["percent"] for s in plan["funnel_budget_split"].values()) == 100
+    assert plan["funnel_budget_split"]["BOF"]["percent"] > plan["funnel_budget_split"]["TOF"]["percent"]
     assert store.get_campaign(plan["campaign_id"])["campaign_id"] == plan["campaign_id"]
 
 

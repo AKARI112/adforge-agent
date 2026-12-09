@@ -2,9 +2,20 @@ services:
   adforge:
     build: .
     ports:
-      - "8000:8000"
+      - "${PORT:-8000}:8000"
     environment:
-      LLM_PROVIDER: mock
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      MODEL_NAME: ${MODEL_NAME:-}
+      BRAND_MEMORY_DB: /app/data/brand_memory.db
+      OUTPUTS_DIR: /app/outputs
+      ADFORGE_API_KEY: ${ADFORGE_API_KEY:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8000,http://127.0.0.1:8000}
     volumes:
       - ./data:/app/data
       - ./outputs:/app/outputs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

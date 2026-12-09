@@ -1,175 +1,1181 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AdForge</title>
-<style>
-  :root{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--accent2:#a78bfa}
-  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,var(--bg),#1e1b4b);color:var(--text);min-height:100vh}
-  header{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;flex-wrap:wrap;gap:12px}
-  h1{margin:0;font-size:1.6rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub{color:var(--muted);margin-top:4px}
-  main{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;padding:0 28px 28px;max-width:1280px;margin:auto}
-  .card{background:var(--card);border:1px solid #334155;border-radius:14px;padding:18px}
-  .wide{grid-column:1/-1}
-  label{display:block;margin:12px 0 4px;color:var(--muted);font-size:.9rem}
-  input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:var(--text)}
-  button{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#0f172a;border:0;border-radius:8px;padding:11px 18px;font-weight:700;cursor:pointer;margin-top:14px}
-  button.secondary{background:#334155;color:var(--text)}
-  pre{white-space:pre-wrap;word-break:break-word;background:#0f172a;border-radius:8px;padding:14px;max-height:480px;overflow:auto}
-  .log{padding:8px 10px;border-inline-start:3px solid var(--accent);margin:8px 0;background:#0f172a;border-radius:6px}
-  .row{display:flex;gap:10px;flex-wrap:wrap}
-  select{width:100%;padding:10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:var(--text)}
-  .badge{display:inline-block;padding:2px 10px;border-radius:999px;background:#14532d;color:#bbf7d0;font-weight:700}
-  .gallery{display:flex;gap:14px;flex-wrap:wrap}.gallery svg{max-width:300px;height:auto;border-radius:10px}
-  .bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:10px 0}
-  .bar div{display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#0f172a}
-  .variant{border:1px solid #334155;border-radius:10px;padding:12px;margin:10px 0;background:#0f172a}
-  table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #334155;padding:6px;text-align:start}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AdForge Studio — Bilingual Multi-Agent Ad Campaign Engine</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f172a;
+      --panel-2: #162036;
+      --border: #23314d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --amber: #f59e0b;
+      --green: #10b981;
+      --red: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Cairo', 'Tajawal', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #071120;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2, .card h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+    }
+    label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      margin-top: 10px;
+    }
+    input[type="text"], input[type="number"], input[type="url"], input[type="password"], select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      text-align: start;
+    }
+    textarea { min-height: 70px; resize: vertical; }
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .row > * { flex: 1 1 130px; }
+    .color-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .color-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel-2);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .color-item input[type="color"] {
+      width: 30px;
+      height: 28px;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .btn {
+      background: var(--accent);
+      color: #071120;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn.secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn.danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .alert {
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      display: none;
+      font-size: 0.9rem;
+    }
+    .alert.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+    .alert.ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+    .kpi {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); }
+    .kpi-value { font-size: 1.35rem; font-weight: 800; margin-top: 2px; }
+    .trace-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .trace-item {
+      background: var(--panel-2);
+      border-inline-start: 3px solid var(--accent);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th, td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: start;
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; background: var(--panel-2); }
+    .svg-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .svg-frame {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .svg-frame img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+      margin: 0 auto 8px;
+    }
+  </style>
 </head>
 <body>
-<header>
-  <div><h1>AdForge</h1><div class="sub" data-i18n="sub">Autonomous e-commerce &amp; marketing operations agent</div></div>
-  <button class="secondary" id="langToggle" type="button">العربية / RTL</button>
-</header>
-<main>
-  <section class="card">
-    <h2 data-i18n="brand">Brand profile</h2>
-    <label data-i18n="brandName">Brand name</label><input id="brand_name" value="(اسم متجرك) | (Your Store Name)">
-    <label data-i18n="tone">Tone</label><input id="tone" value="(نبرة علامتك) | (Your brand tone)">
-    <label data-i18n="audience">Target audience</label><input id="target_audience" value="(جمهورك المستهدف) | (Your target audience)">
-    <label data-i18n="forbidden">Forbidden words (comma separated)</label><input id="forbidden_words" value="cheap, guaranteed cure">
-    <label data-i18n="visual">Visual style</label><input id="visual_style" value="(أسلوبك البصري) | (Your visual style)">
-    <button id="saveBrand" type="button" data-i18n="saveBrand">Save brand</button>
-    <div id="brandStatus"></div>
-  </section>
-  <section class="card">
-    <h2 data-i18n="run">Run the agent</h2>
-    <label data-i18n="product">Product name</label><input id="product_name" value="(اسم منتجك) | (Your Product Name)">
-    <label data-i18n="desc">Product description / specs</label>
-    <textarea id="description" rows="4">(وصف منتجك ومواصفاته) | (Your product description and specs)</textarea>
-    <label data-i18n="price">Base price (USD)</label><input id="price" type="number" value="39" min="0" step="0.01">
-    <div class="row">
-      <button id="runAgent" type="button" data-i18n="runBtn">Run agent</button>
-      <button id="runExport" class="secondary" type="button" data-i18n="exportBtn">Run + export bundle</button>
+  <header class="topbar">
+    <div class="brand-title">
+      <span>AdForge Studio</span>
+      <span class="badge">v2.0</span>
     </div>
-  </section>
-  <section class="card wide">
-    <h2 data-i18n="logs">Step-by-step tool execution</h2>
-    <div id="logs"><p class="sub" data-i18n="noRun">No run yet.</p></div>
-  </section>
-  <section class="card wide">
-    <h2 data-i18n="result">Generated campaign</h2>
-    <div class="row">
-      <button id="copyBtn" class="secondary" type="button" data-i18n="copy">Copy JSON</button>
-      <button id="downloadBtn" class="secondary" type="button" data-i18n="download">Download JSON</button>
+    <div class="controls">
+      <input id="apiKeyInput" type="password" placeholder="API Key (optional)" style="width:170px;" />
+      <button id="langToggle" class="btn secondary" type="button">العربية (RTL)</button>
     </div>
-    <pre id="result">{}</pre>
-  </section>
+  </header>
 
-  <section class="card wide" id="studio">
-    <h2>Campaign Studio | استوديو الحملات</h2>
-    <div class="row">
-      <div style="flex:1;min-width:200px"><label>Budget | الميزانية</label><input id="st_budget" type="number" value="1500"></div>
-      <div style="flex:1;min-width:200px"><label>Language | اللغة</label>
-        <select id="st_lang"><option value="bilingual">Bilingual | ثنائي</option><option value="ar">Arabic | عربي</option><option value="en">English</option></select></div>
-      <div style="flex:1;min-width:200px"><label>Platforms | المنصات</label>
-        <input id="st_platforms" value="meta_feed,meta_reels,tiktok,snapchat,google_search"></div>
-      <div style="flex:1;min-width:200px"><label>Offer | العرض</label><input id="st_offer" value="(عرضك) | (Your offer)"></div>
-    </div>
-    <div class="row">
-      <button id="createCampaign" type="button">Create campaign | إنشاء حملة</button>
-      <button id="dlZip" class="secondary" type="button">Download ZIP</button>
-      <button id="dlMeta" class="secondary" type="button">Meta CSV</button>
-      <button id="dlGoogle" class="secondary" type="button">Google CSV</button>
-    </div>
-    <div id="criticBadge"></div>
-    <h3>SVG Creatives | التصاميم</h3>
-    <div class="row">
-      <button class="secondary svgSize" data-size="square" type="button">1:1</button>
-      <button class="secondary svgSize" data-size="story" type="button">9:16</button>
-      <button class="secondary svgSize" data-size="landscape" type="button">16:9</button>
-    </div>
-    <div class="gallery" id="svgGallery"></div>
-    <h3>Funnel budget | توزيع الميزانية</h3><div class="bar" id="funnelBar"></div>
-    <h3>Ad variants | نسخ الإعلانات</h3><div id="variants"></div>
-    <h3>A/B testing matrix | مصفوفة الاختبار</h3><div id="abMatrix"></div>
-    <h3>Performance optimizer | محسّن الأداء</h3>
-    <input id="metricsFile" type="file" accept=".csv">
-    <button id="runOptimize" class="secondary" type="button">Optimize | تحسين</button>
-    <pre id="optimizeResult">{}</pre>
-  </section>
-</main>
-<script>
-const I18N={
- en:{sub:"Autonomous e-commerce & marketing operations agent",brand:"Brand profile",brandName:"Brand name",tone:"Tone",audience:"Target audience",forbidden:"Forbidden words (comma separated)",visual:"Visual style",saveBrand:"Save brand",run:"Run the agent",product:"Product name",desc:"Product description / specs",price:"Base price (USD)",runBtn:"Run agent",exportBtn:"Run + export bundle",logs:"Step-by-step tool execution",noRun:"No run yet.",result:"Generated campaign",copy:"Copy JSON",download:"Download JSON"},
- ar:{sub:"وكيل ذكاء اصطناعي مستقل لعمليات التجارة الإلكترونية والتسويق",brand:"ملف العلامة التجارية",brandName:"اسم العلامة",tone:"نبرة الصوت",audience:"الجمهور المستهدف",forbidden:"كلمات ممنوعة (مفصولة بفواصل)",visual:"الأسلوب البصري",saveBrand:"حفظ العلامة",run:"تشغيل الوكيل",product:"اسم المنتج",desc:"وصف المنتج / المواصفات",price:"السعر الأساسي (دولار)",runBtn:"تشغيل الوكيل",exportBtn:"تشغيل + تصدير الحزمة",logs:"تنفيذ الأدوات خطوة بخطوة",noRun:"لا توجد عملية تشغيل بعد.",result:"الحملة المولّدة",copy:"نسخ JSON",download:"تنزيل JSON"}
-};
-let lang="en", lastResult=null;
-const $=id=>document.getElementById(id);
-$("langToggle").onclick=()=>{
-  lang=lang==="en"?"ar":"en";
-  document.documentElement.lang=lang;
-  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=I18N[lang][el.dataset.i18n]||el.textContent});
-  $("langToggle").textContent=lang==="ar"?"English / LTR":"العربية / RTL";
-};
-function brandPayload(){return{brand_name:$("brand_name").value,tone:$("tone").value,target_audience:$("target_audience").value,forbidden_words:$("forbidden_words").value.split(",").map(s=>s.trim()).filter(Boolean),visual_style:$("visual_style").value,language:"bilingual"}}
-$("saveBrand").onclick=async()=>{
-  const r=await fetch("/api/brand",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(brandPayload())});
-  $("brandStatus").textContent=r.ok?"✓ "+(await r.json()).brand.brand_name:"Error "+r.status;
-};
-async function runAgent(exportBundle){
-  $("logs").innerHTML="…";
-  const body={product_name:$("product_name").value,description:$("description").value,brand_profile:brandPayload(),price:parseFloat($("price").value)||null,export:exportBundle};
-  const r=await fetch("/api/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
-  lastResult=await r.json();
-  $("logs").innerHTML=(lastResult.logs||[]).map(l=>`<div class="log"><strong>#${l.step} ${l.tool}</strong> — ${l.status}<br>${l.detail}</div>`).join("")||"—";
-  $("result").textContent=JSON.stringify(lastResult,null,2);
-}
-$("runAgent").onclick=()=>runAgent(false);
-$("runExport").onclick=()=>runAgent(true);
-$("copyBtn").onclick=()=>navigator.clipboard.writeText(JSON.stringify(lastResult||{},null,2));
-$("downloadBtn").onclick=()=>{
-  const blob=new Blob([JSON.stringify(lastResult||{},null,2)],{type:"application/json"});
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="adforge-campaign.json";a.click();URL.revokeObjectURL(a.href);
-};
+  <main class="container">
+    <div id="statusBanner" class="alert" role="status"></div>
 
-let lastCampaign=null;
-function esc(t){const d=document.createElement("div");d.textContent=t||"";return d.innerHTML}
-$("createCampaign").onclick=async()=>{
-  const body={brand_name:$("brand_name").value,product_name:$("product_name").value,
-    budget:parseFloat($("st_budget").value)||1500,offer:$("st_offer").value,
-    language:$("st_lang").value,
-    platforms:$("st_platforms").value.split(",").map(x=>x.trim()).filter(Boolean)};
-  const r=await fetch("/api/campaigns/create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
-  lastCampaign=await r.json();
-  $("criticBadge").innerHTML=`<span class="badge">Critic ${lastCampaign.critic.score}/100</span> `+
-    esc((lastCampaign.critic.policy_flags||[]).join("; "));
-  showSvg("square");
-  const colors={TOF:"#38bdf8",MOF:"#a78bfa",BOF:"#f59e0b"};
-  $("funnelBar").innerHTML=Object.entries(lastCampaign.funnel_budget_split).map(([k,v])=>
-    `<div style="width:${v.percent}%;background:${colors[k]}">${k} ${v.percent}%</div>`).join("");
-  $("variants").innerHTML=lastCampaign.variants.map(v=>`<div class="variant">
-    <strong>${esc(v.variant_id)}</strong> <span class="badge">${esc(v.platform)}</span>
-    <p>${esc(v.hook)}<br>${esc(v.primary_text)}<br><em>${esc(v.cta)}</em></p>
-    <details><summary>Image / Video prompts</summary><pre>${esc(JSON.stringify(v.media_prompt,null,2))}\n${esc((v.video_storyboard_beats||[]).join(" → "))}</pre></details>
-    <button class="secondary" onclick="navigator.clipboard.writeText(${JSON.stringify("PLACEHOLDER")}.replace("PLACEHOLDER",this.dataset.copy))" data-copy="${esc(v.primary_text)}" type="button">Copy | نسخ</button></div>`).join("");
-  $("abMatrix").innerHTML="<table><tr><th>Test</th><th>A</th><th>B</th><th>Metric</th></tr>"+
-    lastCampaign.ab_hypotheses.map(h=>`<tr><td>${esc(h.test)}</td><td>${esc(h.a)}</td><td>${esc(h.b)}</td><td>${esc(h.metric)}</td></tr>`).join("")+"</table>";
-};
-function showSvg(size){ if(lastCampaign&&lastCampaign.svgs) $("svgGallery").innerHTML=lastCampaign.svgs[size]||""; }
-document.querySelectorAll(".svgSize").forEach(b=>b.onclick=()=>showSvg(b.dataset.size));
-function dl(path){ if(lastCampaign) window.location=`/api/campaigns/${lastCampaign.campaign_id}/${path}`; }
-$("dlZip").onclick=()=>dl("export.zip"); $("dlMeta").onclick=()=>dl("meta.csv"); $("dlGoogle").onclick=()=>dl("google.csv");
-$("runOptimize").onclick=async()=>{
-  const f=$("metricsFile").files[0]; if(!f) return;
-  const fd=new FormData(); fd.append("file",f);
-  const r=await fetch("/api/optimize",{method:"POST",body:fd});
-  $("optimizeResult").textContent=JSON.stringify(await r.json(),null,2);
-};
-</script>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="studio" data-i18n="tab_studio" type="button">Campaign Studio</button>
+      <button class="tab-btn" data-tab="brands" data-i18n="tab_brands" type="button">Brand Kits</button>
+      <button class="tab-btn" data-tab="history" data-i18n="tab_history" type="button">Campaign History</button>
+      <button class="tab-btn" data-tab="creatives" data-i18n="tab_creatives" type="button">Creative Lab</button>
+      <button class="tab-btn" data-tab="optimizer" data-i18n="tab_optimizer" type="button">Performance Optimizer</button>
+    </nav>
+
+    <!-- TAB 1: CAMPAIGN STUDIO -->
+    <section id="tab-studio" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2 data-i18n="studio_form_title">Launch Autonomous Campaign</h2>
+          <label for="savedBrandSelect" data-i18n="lbl_saved_brand">Load Saved Brand Kit</label>
+          <select id="savedBrandSelect">
+            <option value="">-- Custom / New Brand --</option>
+          </select>
+
+          <div class="row">
+            <div>
+              <label for="sBrandName" data-i18n="lbl_brand_name">Brand Name</label>
+              <input id="sBrandName" type="text" value="(اسم متجرك) | (Your Store Name)" />
+            </div>
+            <div>
+              <label for="sProductName" data-i18n="lbl_product_name">Product Name</label>
+              <input id="sProductName" type="text" value="(اسم منتجك) | (Your Product Name)" />
+            </div>
+          </div>
+
+          <label for="sDescription" data-i18n="lbl_description">Product Description</label>
+          <textarea id="sDescription" placeholder="Key features, benefits, target use-case..."></textarea>
+
+          <div class="row">
+            <div>
+              <label for="sBudget" data-i18n="lbl_budget">Monthly Budget</label>
+              <input id="sBudget" type="number" min="0" value="1800" />
+            </div>
+            <div>
+              <label for="sCurrency" data-i18n="lbl_currency">Currency</label>
+              <input id="sCurrency" type="text" value="USD" />
+            </div>
+            <div>
+              <label for="sPrice" data-i18n="lbl_price">Price</label>
+              <input id="sPrice" type="number" min="0" step="0.01" value="49" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="sObjective" data-i18n="lbl_objective">Objective</label>
+              <select id="sObjective">
+                <option value="conversions">Conversions</option>
+                <option value="traffic">Traffic</option>
+                <option value="awareness">Awareness</option>
+              </select>
+            </div>
+            <div>
+              <label for="sLanguage" data-i18n="lbl_language">Language</label>
+              <select id="sLanguage">
+                <option value="bilingual">Bilingual (EN + AR)</option>
+                <option value="ar">Arabic (AR)</option>
+                <option value="en">English (EN)</option>
+              </select>
+            </div>
+            <div>
+              <label for="sTemplate" data-i18n="lbl_svg_template">SVG Template</label>
+              <select id="sTemplate">
+                <option value="bold_gradient">bold_gradient</option>
+                <option value="editorial_split">editorial_split</option>
+                <option value="offer_spotlight">offer_spotlight</option>
+                <option value="minimal_card">minimal_card</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="sOffer" data-i18n="lbl_offer">Offer / Promo</label>
+              <input id="sOffer" type="text" placeholder="Save 20% today" />
+            </div>
+            <div>
+              <label for="sUrl" data-i18n="lbl_url">Landing Page URL</label>
+              <input id="sUrl" type="url" value="https://example.com/product" />
+            </div>
+          </div>
+
+          <label data-i18n="lbl_colors">Brand Colors</label>
+          <div class="color-row">
+            <div class="color-item"><span data-i18n="c_primary">Primary</span><input id="sPrimary" type="color" value="#111827" /></div>
+            <div class="color-item"><span data-i18n="c_secondary">Secondary</span><input id="sSecondary" type="color" value="#F59E0B" /></div>
+            <div class="color-item"><span data-i18n="c_accent">Accent</span><input id="sAccent" type="color" value="#2563EB" /></div>
+          </div>
+
+          <label data-i18n="lbl_platforms">Platforms</label>
+          <div class="checks" id="platformChecks">
+            <label class="check-pill"><input type="checkbox" value="meta_feed" checked /> Meta Feed</label>
+            <label class="check-pill"><input type="checkbox" value="meta_reels" checked /> Meta Reels</label>
+            <label class="check-pill"><input type="checkbox" value="tiktok" checked /> TikTok</label>
+            <label class="check-pill"><input type="checkbox" value="snapchat" checked /> Snapchat</label>
+            <label class="check-pill"><input type="checkbox" value="google_search" checked /> Google Search</label>
+            <label class="check-pill"><input type="checkbox" value="x" /> X</label>
+          </div>
+
+          <div class="row" style="margin-top:16px;">
+            <button id="btnLaunchStream" class="btn" type="button" data-i18n="btn_launch">Generate Campaign (Live Stream)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="trace_title">Live Multi-Agent Trace</h2>
+          <ul id="traceList" class="trace-list"></ul>
+          <div id="campaignMeta" style="margin-top:16px;"></div>
+          <div id="exportBar" class="row" style="margin-top:14px; display:none;">
+            <button class="btn secondary" data-dl="export.zip" type="button">ZIP</button>
+            <button class="btn secondary" data-dl="meta.csv" type="button">Meta CSV</button>
+            <button class="btn secondary" data-dl="google.csv" type="button">Google CSV</button>
+            <button class="btn secondary" data-dl="tiktok.csv" type="button">TikTok CSV</button>
+            <button class="btn secondary" data-dl="snapchat.csv" type="button">Snapchat CSV</button>
+            <button class="btn secondary" data-dl="x.csv" type="button">X CSV</button>
+            <button class="btn secondary" data-dl="preview.html" type="button">Preview HTML</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="variantsCard" style="display:none;">
+        <h2 data-i18n="variants_title">Generated Ad Variants</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th data-i18n="th_platform">Platform</th>
+                <th data-i18n="th_lang">Lang</th>
+                <th data-i18n="th_angle">Angle</th>
+                <th data-i18n="th_copy">Copy</th>
+                <th data-i18n="th_cta">CTA</th>
+              </tr>
+            </thead>
+            <tbody id="variantsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="studioSvgsCard" style="display:none;">
+        <h2 data-i18n="svgs_title">Generated SVG Creatives (Sandboxed)</h2>
+        <div id="studioSvgsGrid" class="svg-preview-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BRAND KITS -->
+    <section id="tab-brands" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2 data-i18n="brand_save_title">Create / Update Brand Kit</h2>
+          <label for="bName" data-i18n="lbl_brand_name">Brand Name</label>
+          <input id="bName" type="text" placeholder="Noor Beauty" />
+          <label for="bTone" data-i18n="lbl_tone">Tone</label>
+          <input id="bTone" type="text" value="confident and warm" />
+          <label for="bAudience" data-i18n="lbl_audience">Target Audience</label>
+          <input id="bAudience" type="text" value="GCC online shoppers 22-40" />
+          <label for="bForbidden" data-i18n="lbl_forbidden">Forbidden Claims (comma-separated)</label>
+          <input id="bForbidden" type="text" placeholder="miracle, cheap, يعالج" />
+          <div class="row">
+            <div>
+              <label for="bLang" data-i18n="lbl_language">Language</label>
+              <select id="bLang">
+                <option value="bilingual">bilingual</option>
+                <option value="ar">ar</option>
+                <option value="en">en</option>
+              </select>
+            </div>
+            <div>
+              <label for="bUrl" data-i18n="lbl_website">Website URL</label>
+              <input id="bUrl" type="url" placeholder="https://example.com" />
+            </div>
+          </div>
+          <div class="color-row">
+            <div class="color-item"><span data-i18n="c_primary">Primary</span><input id="bPrimary" type="color" value="#0F172A" /></div>
+            <div class="color-item"><span data-i18n="c_secondary">Secondary</span><input id="bSecondary" type="color" value="#F59E0B" /></div>
+            <div class="color-item"><span data-i18n="c_accent">Accent</span><input id="bAccent" type="color" value="#38BDF8" /></div>
+          </div>
+          <div style="margin-top:14px;">
+            <button id="btnSaveBrand" class="btn" type="button" data-i18n="btn_save_brand">Save Brand Kit</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="brand_list_title">Saved Brand Kits</h2>
+          <div id="brandsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CAMPAIGN HISTORY -->
+    <section id="tab-history" class="tab-panel">
+      <div class="card">
+        <div class="row">
+          <input id="historyQuery" type="text" placeholder="Search campaigns (EN/AR)..." />
+          <button id="btnSearchHistory" class="btn secondary" type="button" data-i18n="btn_search">Search</button>
+        </div>
+        <div style="overflow-x:auto; margin-top:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th data-i18n="lbl_brand_name">Brand</th>
+                <th data-i18n="lbl_product_name">Product</th>
+                <th data-i18n="th_created">Created</th>
+                <th data-i18n="th_actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CREATIVE LAB -->
+    <section id="tab-creatives" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2 data-i18n="lab_title">Bilingual SVG Creative Lab</h2>
+          <label for="cHeadline" data-i18n="lbl_headline">Headline</label>
+          <input id="cHeadline" type="text" value="اكتشف سيروم الإشراقة اليوم" />
+          <label for="cBrand" data-i18n="lbl_brand_name">Brand Name</label>
+          <input id="cBrand" type="text" value="(اسم متجرك)" />
+          <div class="row">
+            <div>
+              <label for="cOffer" data-i18n="lbl_offer">Offer</label>
+              <input id="cOffer" type="text" value="خصم 20%" />
+            </div>
+            <div>
+              <label for="cCta" data-i18n="th_cta">CTA</label>
+              <input id="cCta" type="text" value="اطلب الآن" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="cTemplate" data-i18n="lbl_svg_template">Template</label>
+              <select id="cTemplate">
+                <option value="bold_gradient">bold_gradient</option>
+                <option value="editorial_split">editorial_split</option>
+                <option value="offer_spotlight">offer_spotlight</option>
+                <option value="minimal_card">minimal_card</option>
+              </select>
+            </div>
+            <div>
+              <label for="cSize" data-i18n="lbl_ratio">Aspect Ratio</label>
+              <select id="cSize">
+                <option value="square">Square (1:1)</option>
+                <option value="story">Story / Reels (9:16)</option>
+                <option value="landscape">Landscape (16:9)</option>
+              </select>
+            </div>
+          </div>
+          <label class="check-pill" style="margin-top:10px;">
+            <input id="cSafeZone" type="checkbox" /> <span data-i18n="lbl_safe_zone">Show 9:16 Safe-Zone Guides</span>
+          </label>
+          <div class="color-row">
+            <div class="color-item"><span data-i18n="c_primary">Primary</span><input id="cPrimary" type="color" value="#0F172A" /></div>
+            <div class="color-item"><span data-i18n="c_secondary">Secondary</span><input id="cSecondary" type="color" value="#F59E0B" /></div>
+            <div class="color-item"><span data-i18n="c_accent">Accent</span><input id="cAccent" type="color" value="#38BDF8" /></div>
+          </div>
+          <div style="margin-top:14px;">
+            <button id="btnRenderLab" class="btn" type="button" data-i18n="btn_render_svg">Render Preview</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="lab_preview">Sandboxed SVG Output</h2>
+          <div id="labPreview" class="svg-frame"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PERFORMANCE OPTIMIZER -->
+    <section id="tab-optimizer" class="tab-panel">
+      <div class="card">
+        <h2 data-i18n="opt_title">Closed-Loop Performance Optimizer</h2>
+        <div class="row">
+          <div>
+            <label for="optCampaignId" data-i18n="lbl_link_campaign">Link to Campaign (Optional)</label>
+            <select id="optCampaignId">
+              <option value="">-- Standalone CSV Analysis --</option>
+            </select>
+          </div>
+          <div>
+            <label for="optFile" data-i18n="lbl_csv_file">Performance Metrics CSV</label>
+            <input id="optFile" type="file" accept=".csv,text/csv" />
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <button id="btnOptimize" class="btn" type="button" data-i18n="btn_optimize">Analyze &amp; Generate Round 2</button>
+        </div>
+      </div>
+      <div id="optResults" style="display:none;">
+        <div id="optKpis" class="grid-3" style="margin-bottom:16px;"></div>
+        <div class="card">
+          <h3 data-i18n="opt_realloc_title">Budget Reallocation</h3>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Variant</th><th>Platform</th><th>Class</th><th>Action</th><th>Current</th><th>Delta</th><th>Recommended</th>
+                </tr>
+              </thead>
+              <tbody id="optReallocBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="opt_r2_title">Critic-Audited Round 2 Variants</h3>
+          <div id="optRound2List"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const I18N = {
+        en: {
+          tab_studio: "Campaign Studio",
+          tab_brands: "Brand Kits",
+          tab_history: "Campaign History",
+          tab_creatives: "Creative Lab",
+          tab_optimizer: "Performance Optimizer",
+          studio_form_title: "Launch Autonomous Campaign",
+          lbl_saved_brand: "Load Saved Brand Kit",
+          lbl_brand_name: "Brand Name",
+          lbl_product_name: "Product Name",
+          lbl_description: "Product Description",
+          lbl_budget: "Monthly Budget",
+          lbl_currency: "Currency",
+          lbl_price: "Price",
+          lbl_objective: "Objective",
+          lbl_language: "Language",
+          lbl_svg_template: "SVG Template",
+          lbl_offer: "Offer / Promo",
+          lbl_url: "Landing Page URL",
+          lbl_colors: "Brand Colors",
+          c_primary: "Primary",
+          c_secondary: "Secondary",
+          c_accent: "Accent",
+          lbl_platforms: "Platforms",
+          btn_launch: "Generate Campaign (Live Stream)",
+          trace_title: "Live Multi-Agent Trace",
+          variants_title: "Generated Ad Variants",
+          svgs_title: "Generated SVG Creatives (Sandboxed)",
+          th_platform: "Platform",
+          th_lang: "Lang",
+          th_angle: "Angle",
+          th_copy: "Copy",
+          th_cta: "CTA",
+          brand_save_title: "Create / Update Brand Kit",
+          lbl_tone: "Tone",
+          lbl_audience: "Target Audience",
+          lbl_forbidden: "Forbidden Claims (comma-separated)",
+          lbl_website: "Website URL",
+          btn_save_brand: "Save Brand Kit",
+          brand_list_title: "Saved Brand Kits",
+          btn_search: "Search",
+          th_created: "Created",
+          th_actions: "Actions",
+          lab_title: "Bilingual SVG Creative Lab",
+          lbl_headline: "Headline",
+          lbl_ratio: "Aspect Ratio",
+          lbl_safe_zone: "Show 9:16 Safe-Zone Guides",
+          btn_render_svg: "Render Preview",
+          lab_preview: "Sandboxed SVG Output",
+          opt_title: "Closed-Loop Performance Optimizer",
+          lbl_link_campaign: "Link to Campaign (Optional)",
+          lbl_csv_file: "Performance Metrics CSV",
+          btn_optimize: "Analyze & Generate Round 2",
+          opt_realloc_title: "Budget Reallocation",
+          opt_r2_title: "Critic-Audited Round 2 Variants",
+        },
+        ar: {
+          tab_studio: "استوديو الحملات",
+          tab_brands: "هويات العلامات",
+          tab_history: "سجل الحملات",
+          tab_creatives: "مختبر التصاميم",
+          tab_optimizer: "محسّن الأداء",
+          studio_form_title: "إطلاق حملة إعلانية ذكية",
+          lbl_saved_brand: "تحميل هوية علامة محفوظة",
+          lbl_brand_name: "اسم العلامة التجارية",
+          lbl_product_name: "اسم المنتج",
+          lbl_description: "وصف المنتج",
+          lbl_budget: "الميزانية الشهرية",
+          lbl_currency: "العملة",
+          lbl_price: "السعر",
+          lbl_objective: "هدف الحملة",
+          lbl_language: "اللغة",
+          lbl_svg_template: "قالب التصميم SVG",
+          lbl_offer: "العرض الترويجي",
+          lbl_url: "رابط صفحة الهبوط",
+          lbl_colors: "ألوان الهوية",
+          c_primary: "أساسي",
+          c_secondary: "ثانوي",
+          c_accent: "مكمّل",
+          lbl_platforms: "المنصات الإعلانية",
+          btn_launch: "إنشاء الحملة (بث مباشر)",
+          trace_title: "تتبع الوكلاء المباشر",
+          variants_title: "نسخ الإعلانات المُولَّدة",
+          svgs_title: "التصاميم البصرية (عرض معزول آمن)",
+          th_platform: "المنصة",
+          th_lang: "اللغة",
+          th_angle: "الزاوية",
+          th_copy: "النص الإعلاني",
+          th_cta: "الدعوة للإجراء",
+          brand_save_title: "حفظ / تحديث هوية العلامة",
+          lbl_tone: "نبرة الصوت",
+          lbl_audience: "الجمهور المستهدف",
+          lbl_forbidden: "العبارات الممنوعة (مفصولة بفاصلة)",
+          lbl_website: "الموقع الإلكتروني",
+          btn_save_brand: "حفظ الهوية",
+          brand_list_title: "الهويات المحفوظة",
+          btn_search: "بحث",
+          th_created: "تاريخ الإنشاء",
+          th_actions: "إجراءات",
+          lab_title: "مختبر تصاميم SVG ثنائي اللغة",
+          lbl_headline: "العنوان الرئيسي",
+          lbl_ratio: "المقاس",
+          lbl_safe_zone: "إظهار مناطق الأمان 9:16",
+          btn_render_svg: "معاينة التصميم",
+          lab_preview: "نتيجة التصميم المعزول",
+          opt_title: "محسّن الأداء المغلق",
+          lbl_link_campaign: "ربط بحملة محفوظة (اختياري)",
+          lbl_csv_file: "ملف مقاييس الأداء CSV",
+          btn_optimize: "تحليل وتوليد الجولة الثانية",
+          opt_realloc_title: "إعادة توزيع الميزانية",
+          opt_r2_title: "نسخ الجولة الثانية المُدققة",
+        },
+      };
+
+      let currentLang = localStorage.getItem("adforge_lang") === "ar" ? "ar" : "en";
+      let currentCampaignId = "";
+      let cachedBrands = [];
+
+      function el(tag, attrs, text) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            if (k === "className") node.className = v;
+            else node.setAttribute(k, v);
+          }
+        }
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function setBanner(msg, type) {
+        const b = document.getElementById("statusBanner");
+        if (!msg) {
+          b.className = "alert";
+          b.textContent = "";
+          return;
+        }
+        b.className = "alert " + (type || "ok");
+        b.textContent = msg;
+      }
+
+      function authHeaders(extra) {
+        const headers = Object.assign({}, extra || {});
+        const key = document.getElementById("apiKeyInput").value.trim();
+        if (key) headers["X-API-Key"] = key;
+        return headers;
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem("adforge_lang", lang);
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        document.getElementById("langToggle").textContent = lang === "ar" ? "English (LTR)" : "العربية (RTL)";
+        const dict = I18N[lang] || I18N.en;
+        document.querySelectorAll("[data-i18n]").forEach((node) => {
+          const key = node.getAttribute("data-i18n");
+          if (dict[key]) node.textContent = dict[key];
+        });
+      }
+
+      document.getElementById("langToggle").addEventListener("click", () => {
+        applyLanguage(currentLang === "en" ? "ar" : "en");
+      });
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          const target = document.getElementById("tab-" + btn.getAttribute("data-tab"));
+          if (target) target.classList.add("active");
+          if (btn.getAttribute("data-tab") === "brands") loadBrands();
+          if (btn.getAttribute("data-tab") === "history" || btn.getAttribute("data-tab") === "optimizer") loadHistory();
+        });
+      });
+
+      function svgToSandboxedImg(svgText, altText) {
+        const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const img = el("img", { src: url, alt: altText || "SVG Creative" });
+        return { img, url };
+      }
+
+      function renderCampaignPlan(plan) {
+        currentCampaignId = plan.campaign_id || "";
+        const meta = document.getElementById("campaignMeta");
+        meta.replaceChildren();
+        const critic = plan.critic || {};
+        const kpis = plan.projected_kpis || {};
+        const grid = el("div", { className: "grid-3" });
+        const stats = [
+          ["Campaign ID", currentCampaignId],
+          ["Critic Score", String(critic.score ?? 0) + "/100 (" + (critic.passed ? "PASS" : "CHECK") + ")"],
+          ["Est. ROAS", String(kpis.projected_roas ?? 0) + "x"],
+        ];
+        stats.forEach(([label, val]) => {
+          const box = el("div", { className: "kpi" });
+          box.append(el("div", { className: "kpi-label" }, label), el("div", { className: "kpi-value" }, val));
+          grid.append(box);
+        });
+        meta.append(grid);
+        document.getElementById("exportBar").style.display = currentCampaignId ? "flex" : "none";
+
+        const tbody = document.getElementById("variantsBody");
+        tbody.replaceChildren();
+        (plan.variants || []).forEach((v) => {
+          const tr = el("tr");
+          const copyCell = el("td");
+          copyCell.append(
+            el("strong", null, v.headline || ""),
+            el("br"),
+            el("span", null, v.primary_text || "")
+          );
+          tr.append(
+            el("td", null, v.variant_id || ""),
+            el("td", null, v.platform || ""),
+            el("td", null, v.language || ""),
+            el("td", null, v.angle || ""),
+            copyCell,
+            el("td", null, v.cta || "")
+          );
+          tbody.append(tr);
+        });
+        document.getElementById("variantsCard").style.display = "block";
+
+        const svgsGrid = document.getElementById("studioSvgsGrid");
+        svgsGrid.replaceChildren();
+        const svgs = plan.svgs || {};
+        const entries = Object.entries(svgs);
+        if (entries.length) {
+          entries.forEach(([ratio, svgText]) => {
+            const frame = el("div", { className: "svg-frame" });
+            const { img } = svgToSandboxedImg(svgText, ratio);
+            frame.append(el("div", { className: "kpi-label" }, ratio), img);
+            svgsGrid.append(frame);
+          });
+          document.getElementById("studioSvgsCard").style.display = "block";
+        }
+      }
+
+      async function downloadAsset(endpointSuffix) {
+        if (!currentCampaignId) return;
+        setBanner("", "");
+        try {
+          const res = await fetch(`/api/campaigns/${encodeURIComponent(currentCampaignId)}/${endpointSuffix}`, {
+            headers: authHeaders(),
+          });
+          if (!res.ok) throw new Error(`Download failed (${res.status})`);
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          const a = el("a", { href: url, download: `campaign-${currentCampaignId}-${endpointSuffix}` });
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } catch (err) {
+          setBanner(err.message, "error");
+        }
+      }
+
+      document.querySelectorAll("#exportBar button[data-dl]").forEach((btn) => {
+        btn.addEventListener("click", () => downloadAsset(btn.getAttribute("data-dl")));
+      });
+
+      document.getElementById("btnLaunchStream").addEventListener("click", async () => {
+        setBanner("", "");
+        const traceList = document.getElementById("traceList");
+        traceList.replaceChildren();
+        const platforms = Array.from(document.querySelectorAll("#platformChecks input:checked")).map((i) => i.value);
+        const payload = {
+          brand_id: document.getElementById("savedBrandSelect").value || null,
+          brand_name: document.getElementById("sBrandName").value,
+          product_name: document.getElementById("sProductName").value,
+          description: document.getElementById("sDescription").value,
+          budget: Number(document.getElementById("sBudget").value || 0),
+          currency: document.getElementById("sCurrency").value || "USD",
+          price: document.getElementById("sPrice").value ? Number(document.getElementById("sPrice").value) : null,
+          objective: document.getElementById("sObjective").value,
+          language: document.getElementById("sLanguage").value,
+          template: document.getElementById("sTemplate").value,
+          offer: document.getElementById("sOffer").value,
+          landing_page_url: document.getElementById("sUrl").value,
+          primary_color: document.getElementById("sPrimary").value,
+          secondary_color: document.getElementById("sSecondary").value,
+          accent_color: document.getElementById("sAccent").value,
+          platforms: platforms.length ? platforms : ["meta_feed"],
+        };
+
+        try {
+          const res = await fetch("/api/campaigns/create/stream", {
+            method: "POST",
+            headers: authHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) {
+            const errBody = await res.text();
+            throw new Error(`HTTP ${res.status}: ${errBody}`);
+          }
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder();
+          let buffer = "";
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const chunks = buffer.split("\n\n");
+            buffer = chunks.pop() || "";
+            for (const chunk of chunks) {
+              let evType = "message";
+              let dataStr = "";
+              for (const line of chunk.split("\n")) {
+                if (line.startsWith("event:")) evType = line.slice(6).trim();
+                else if (line.startsWith("data:")) dataStr += line.slice(5).trim();
+              }
+              if (!dataStr) continue;
+              const parsed = JSON.parse(dataStr);
+              if (evType === "trace") {
+                traceList.append(el("li", { className: "trace-item" }, `[${parsed.agent}] ${parsed.detail}`));
+              } else if (evType === "complete") {
+                renderCampaignPlan(parsed);
+                setBanner("Campaign ready!", "ok");
+                loadHistory();
+              } else if (evType === "error") {
+                setBanner(parsed.detail || "Stream error", "error");
+              }
+            }
+          }
+        } catch (err) {
+          setBanner(err.message, "error");
+        }
+      });
+
+      async function loadBrands() {
+        try {
+          const res = await fetch("/api/brands", { headers: authHeaders() });
+          if (!res.ok) return;
+          const data = await res.json();
+          cachedBrands = data.brands || [];
+          const select = document.getElementById("savedBrandSelect");
+          select.replaceChildren(el("option", { value: "" }, "-- Custom / New Brand --"));
+          const listBox = document.getElementById("brandsList");
+          listBox.replaceChildren();
+          cachedBrands.forEach((b) => {
+            select.append(el("option", { value: b.id || b.brand_name }, b.brand_name));
+            const item = el("div", { className: "kpi", style: "margin-bottom:10px;" });
+            const top = el("div", { className: "row" });
+            top.append(
+              el("strong", null, b.brand_name),
+              el("span", { className: "badge" }, b.languages || "bilingual")
+            );
+            const delBtn = el("button", { className: "btn danger", type: "button", style: "flex:0 0 auto;" }, "Delete");
+            delBtn.addEventListener("click", async () => {
+              const r = await fetch(`/api/brands/${encodeURIComponent(b.id || b.brand_name)}`, {
+                method: "DELETE",
+                headers: authHeaders(),
+              });
+              if (r.ok) {
+                setBanner("Brand deleted", "ok");
+                loadBrands();
+              }
+            });
+            top.append(delBtn);
+            item.append(top, el("div", { className: "kpi-label" }, `${b.tone || ""} · ${b.target_audience || ""}`));
+            listBox.append(item);
+          });
+        } catch (err) {
+          setBanner(err.message, "error");
+        }
+      }
+
+      document.getElementById("savedBrandSelect").addEventListener("change", (ev) => {
+        const val = ev.target.value;
+        const found = cachedBrands.find((b) => (b.id || b.brand_name) === val);
+        if (!found) return;
+        document.getElementById("sBrandName").value = found.brand_name || "";
+        document.getElementById("sLanguage").value = found.languages || "bilingual";
+        if (found.primary_color) document.getElementById("sPrimary").value = found.primary_color;
+        if (found.secondary_color) document.getElementById("sSecondary").value = found.secondary_color;
+        if (found.accent_color) document.getElementById("sAccent").value = found.accent_color;
+      });
+
+      document.getElementById("btnSaveBrand").addEventListener("click", async () => {
+        setBanner("", "");
+        const forbidden = document.getElementById("bForbidden").value.split(",").map((s) => s.trim()).filter(Boolean);
+        const payload = {
+          brand_name: document.getElementById("bName").value,
+          tone: document.getElementById("bTone").value,
+          target_audience: document.getElementById("bAudience").value,
+          forbidden_claims: forbidden,
+          languages: document.getElementById("bLang").value,
+          website_url: document.getElementById("bUrl").value,
+          primary_color: document.getElementById("bPrimary").value,
+          secondary_color: document.getElementById("bSecondary").value,
+          accent_color: document.getElementById("bAccent").value,
+        };
+        try {
+          const res = await fetch("/api/brands", {
+            method: "POST",
+            headers: authHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+          setBanner("Brand Kit saved!", "ok");
+          loadBrands();
+        } catch (err) {
+          setBanner(err.message, "error");
+        }
+      });
+
+      async function loadHistory() {
+        const q = document.getElementById("historyQuery").value.trim();
+        const url = q ? `/api/campaigns?q=${encodeURIComponent(q)}` : "/api/campaigns";
+        try {
+          const res = await fetch(url, { headers: authHeaders() });
+          if (!res.ok) return;
+          const data = await res.json();
+          const campaigns = data.campaigns || [];
+          const tbody = document.getElementById("historyBody");
+          tbody.replaceChildren();
+          const optSelect = document.getElementById("optCampaignId");
+          optSelect.replaceChildren(el("option", { value: "" }, "-- Standalone CSV Analysis --"));
+          campaigns.forEach((c) => {
+            optSelect.append(el("option", { value: c.id }, `${c.id} — ${c.product_name}`));
+            const tr = el("tr");
+            const actions = el("td");
+            const openBtn = el("button", { className: "btn secondary", type: "button" }, "Open");
+            openBtn.addEventListener("click", async () => {
+              const r = await fetch(`/api/campaigns/${encodeURIComponent(c.id)}`, { headers: authHeaders() });
+              if (r.ok) {
+                renderCampaignPlan(await r.json());
+                document.querySelector('.tab-btn[data-tab="studio"]').click();
+              }
+            });
+            const delBtn = el("button", { className: "btn danger", type: "button", style: "margin-inline-start:6px;" }, "Delete");
+            delBtn.addEventListener("click", async () => {
+              const r = await fetch(`/api/campaigns/${encodeURIComponent(c.id)}`, {
+                method: "DELETE",
+                headers: authHeaders(),
+              });
+              if (r.ok) loadHistory();
+            });
+            actions.append(openBtn, delBtn);
+            tr.append(
+              el("td", null, c.id),
+              el("td", null, c.brand_name || ""),
+              el("td", null, c.product_name || ""),
+              el("td", null, c.created_at || ""),
+              actions
+            );
+            tbody.append(tr);
+          });
+        } catch (err) {
+          setBanner(err.message, "error");
+        }
+      }
+
+      document.getElementById("btnSearchHistory").addEventListener("click", loadHistory);
+
+      document.getElementById("btnRenderLab").addEventListener("click", async () => {
+        setBanner("", "");
+        const payload = {
+          headline: document.getElementById("cHeadline").value,
+          brand_name: document.getElementById("cBrand").value,
+          offer: document.getElementById("cOffer").value,
+          cta: document.getElementById("cCta").value,
+          template: document.getElementById("cTemplate").value,
+          size: document.getElementById("cSize").value,
+          show_safe_zone: document.getElementById("cSafeZone").checked,
+          primary_color: document.getElementById("cPrimary").value,
+          secondary_color: document.getElementById("cSecondary").value,
+          accent_color: document.getElementById("cAccent").value,
+        };
+        try {
+          const res = await fetch("/api/svg/render", {
+            method: "POST",
+            headers: authHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+          const svgText = await res.text();
+          const box = document.getElementById("labPreview");
+          box.replaceChildren();
+          const { img, url } = svgToSandboxedImg(svgText, "Lab Preview");
+          const dl = el("a", { className: "btn secondary", href: url, download: `adforge-${payload.size}.svg`, style: "display:inline-block;text-decoration:none;margin-top:8px;" }, "Download SVG");
+          box.append(img, dl);
+        } catch (err) {
+          setBanner(err.message, "error");
+        }
+      });
+
+      document.getElementById("btnOptimize").addEventListener("click", async () => {
+        setBanner("", "");
+        const fileInput = document.getElementById("optFile");
+        if (!fileInput.files || !fileInput.files.length) {
+          setBanner("Please choose a CSV file first.", "error");
+          return;
+        }
+        const fd = new FormData();
+        fd.append("file", fileInput.files[0]);
+        const cid = document.getElementById("optCampaignId").value;
+        if (cid) fd.append("campaign_id", cid);
+        try {
+          const res = await fetch("/api/optimize", {
+            method: "POST",
+            headers: authHeaders(),
+            body: fd,
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+          const data = await res.json();
+          const kpiBox = document.getElementById("optKpis");
+          kpiBox.replaceChildren();
+          const s = data.summary || {};
+          [
+            ["Total Spend", s.total_spend],
+            ["Total Revenue", s.total_revenue],
+            ["Blended ROAS", String(s.blended_roas ?? 0) + "x"],
+            ["Blended CTR", String(((s.blended_ctr ?? 0) * 100).toFixed(2)) + "%"],
+            ["Winners / Fatigued", `${s.winners ?? 0} / ${s.fatigued ?? 0}`],
+            ["Learning (Low Sample)", s.learning ?? 0],
+          ].forEach(([label, val]) => {
+            const k = el("div", { className: "kpi" });
+            k.append(el("div", { className: "kpi-label" }, label), el("div", { className: "kpi-value" }, val));
+            kpiBox.append(k);
+          });
+
+          const rBody = document.getElementById("optReallocBody");
+          rBody.replaceChildren();
+          (data.budget_reallocation || []).forEach((row) => {
+            const tr = el("tr");
+            tr.append(
+              el("td", null, row.variant_id),
+              el("td", null, row.platform),
+              el("td", null, row.classification),
+              el("td", null, row.action),
+              el("td", null, row.current_spend),
+              el("td", null, `${row.recommended_delta_percent}%`),
+              el("td", null, row.recommended_spend)
+            );
+            rBody.append(tr);
+          });
+
+          const r2List = document.getElementById("optRound2List");
+          r2List.replaceChildren();
+          (data.round2_variants || []).forEach((v) => {
+            const card = el("div", { className: "kpi", style: "margin-bottom:10px;" });
+            card.append(
+              el("strong", null, `${v.variant_id} (${v.platform} · ${v.classification_basis})`),
+              el("div", null, `EN: ${v.hook_en || ""}`),
+              el("div", null, `AR: ${v.hook_ar || ""}`),
+              el("div", { className: "kpi-label" }, v.recommendation || "")
+            );
+            r2List.append(card);
+          });
+          document.getElementById("optResults").style.display = "block";
+          setBanner("Optimization complete!", "ok");
+        } catch (err) {
+          setBanner(err.message, "error");
+        }
+      });
+
+      applyLanguage(currentLang);
+      loadBrands();
+      loadHistory();
+    })();
+  </script>
 </body>
 </html>
