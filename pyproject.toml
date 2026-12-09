@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "commercepulse-agent"
+version = "0.1.0"
+description = "Autonomous E-Commerce & Marketing Operations AI Agent with Bilingual Support, Web Dashboard, and MCP Server"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn[standard]==0.34.0",
+    "pydantic==2.10.4",
+    "python-dotenv==1.0.1",
+    "typer==0.15.1",
+    "anthropic==0.42.0",
+    "openai==1.59.7",
+    "mcp==1.2.1",
+    "anyio==4.7.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.4", "httpx==0.28.1"]
+
+[project.scripts]
+commercepulse = "cli:app"
+commercepulse-mcp = "mcp_server:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

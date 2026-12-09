@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CommercePulse AI</title>
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--accent2:#a78bfa}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,var(--bg),#1e1b4b);color:var(--text);min-height:100vh}
+  header{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;flex-wrap:wrap;gap:12px}
+  h1{margin:0;font-size:1.6rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);margin-top:4px}
+  main{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;padding:0 28px 28px;max-width:1280px;margin:auto}
+  .card{background:var(--card);border:1px solid #334155;border-radius:14px;padding:18px}
+  .wide{grid-column:1/-1}
+  label{display:block;margin:12px 0 4px;color:var(--muted);font-size:.9rem}
+  input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:var(--text)}
+  button{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#0f172a;border:0;border-radius:8px;padding:11px 18px;font-weight:700;cursor:pointer;margin-top:14px}
+  button.secondary{background:#334155;color:var(--text)}
+  pre{white-space:pre-wrap;word-break:break-word;background:#0f172a;border-radius:8px;padding:14px;max-height:480px;overflow:auto}
+  .log{padding:8px 10px;border-inline-start:3px solid var(--accent);margin:8px 0;background:#0f172a;border-radius:6px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>CommercePulse AI</h1><div class="sub" data-i18n="sub">Autonomous e-commerce &amp; marketing operations agent</div></div>
+  <button class="secondary" id="langToggle" type="button">العربية / RTL</button>
+</header>
+<main>
+  <section class="card">
+    <h2 data-i18n="brand">Brand profile</h2>
+    <label data-i18n="brandName">Brand name</label><input id="brand_name" value="Noor Beauty">
+    <label data-i18n="tone">Tone</label><input id="tone" value="warm, confident, premium">
+    <label data-i18n="audience">Target audience</label><input id="target_audience" value="women 25-40 in Saudi Arabia and the Gulf">
+    <label data-i18n="forbidden">Forbidden words (comma separated)</label><input id="forbidden_words" value="cheap, guaranteed cure">
+    <label data-i18n="visual">Visual style</label><input id="visual_style" value="bright studio shots, soft shadows, Arabic calligraphy accents">
+    <button id="saveBrand" type="button" data-i18n="saveBrand">Save brand</button>
+    <div id="brandStatus"></div>
+  </section>
+  <section class="card">
+    <h2 data-i18n="run">Run the agent</h2>
+    <label data-i18n="product">Product name</label><input id="product_name" value="Vitamin C Glow Serum">
+    <label data-i18n="desc">Product description / specs</label>
+    <textarea id="description" rows="4">Brightening vitamin C serum for sensitive skin. Lightweight, fast-absorbing, fragrance-free.</textarea>
+    <label data-i18n="price">Base price (USD)</label><input id="price" type="number" value="39" min="0" step="0.01">
+    <div class="row">
+      <button id="runAgent" type="button" data-i18n="runBtn">Run agent</button>
+      <button id="runExport" class="secondary" type="button" data-i18n="exportBtn">Run + export bundle</button>
+    </div>
+  </section>
+  <section class="card wide">
+    <h2 data-i18n="logs">Step-by-step tool execution</h2>
+    <div id="logs"><p class="sub" data-i18n="noRun">No run yet.</p></div>
+  </section>
+  <section class="card wide">
+    <h2 data-i18n="result">Generated campaign</h2>
+    <div class="row">
+      <button id="copyBtn" class="secondary" type="button" data-i18n="copy">Copy JSON</button>
+      <button id="downloadBtn" class="secondary" type="button" data-i18n="download">Download JSON</button>
+    </div>
+    <pre id="result">{}</pre>
+  </section>
+</main>
+<script>
+const I18N={
+ en:{sub:"Autonomous e-commerce & marketing operations agent",brand:"Brand profile",brandName:"Brand name",tone:"Tone",audience:"Target audience",forbidden:"Forbidden words (comma separated)",visual:"Visual style",saveBrand:"Save brand",run:"Run the agent",product:"Product name",desc:"Product description / specs",price:"Base price (USD)",runBtn:"Run agent",exportBtn:"Run + export bundle",logs:"Step-by-step tool execution",noRun:"No run yet.",result:"Generated campaign",copy:"Copy JSON",download:"Download JSON"},
+ ar:{sub:"وكيل ذكاء اصطناعي مستقل لعمليات التجارة الإلكترونية والتسويق",brand:"ملف العلامة التجارية",brandName:"اسم العلامة",tone:"نبرة الصوت",audience:"الجمهور المستهدف",forbidden:"كلمات ممنوعة (مفصولة بفواصل)",visual:"الأسلوب البصري",saveBrand:"حفظ العلامة",run:"تشغيل الوكيل",product:"اسم المنتج",desc:"وصف المنتج / المواصفات",price:"السعر الأساسي (دولار)",runBtn:"تشغيل الوكيل",exportBtn:"تشغيل + تصدير الحزمة",logs:"تنفيذ الأدوات خطوة بخطوة",noRun:"لا توجد عملية تشغيل بعد.",result:"الحملة المولّدة",copy:"نسخ JSON",download:"تنزيل JSON"}
+};
+let lang="en", lastResult=null;
+const $=id=>document.getElementById(id);
+$("langToggle").onclick=()=>{
+  lang=lang==="en"?"ar":"en";
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=I18N[lang][el.dataset.i18n]||el.textContent});
+  $("langToggle").textContent=lang==="ar"?"English / LTR":"العربية / RTL";
+};
+function brandPayload(){return{brand_name:$("brand_name").value,tone:$("tone").value,target_audience:$("target_audience").value,forbidden_words:$("forbidden_words").value.split(",").map(s=>s.trim()).filter(Boolean),visual_style:$("visual_style").value,language:"bilingual"}}
+$("saveBrand").onclick=async()=>{
+  const r=await fetch("/api/brand",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(brandPayload())});
+  $("brandStatus").textContent=r.ok?"✓ "+(await r.json()).brand.brand_name:"Error "+r.status;
+};
+async function runAgent(exportBundle){
+  $("logs").innerHTML="…";
+  const body={product_name:$("product_name").value,description:$("description").value,brand_profile:brandPayload(),price:parseFloat($("price").value)||null,export:exportBundle};
+  const r=await fetch("/api/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  lastResult=await r.json();
+  $("logs").innerHTML=(lastResult.logs||[]).map(l=>`<div class="log"><strong>#${l.step} ${l.tool}</strong> — ${l.status}<br>${l.detail}</div>`).join("")||"—";
+  $("result").textContent=JSON.stringify(lastResult,null,2);
+}
+$("runAgent").onclick=()=>runAgent(false);
+$("runExport").onclick=()=>runAgent(true);
+$("copyBtn").onclick=()=>navigator.clipboard.writeText(JSON.stringify(lastResult||{},null,2));
+$("downloadBtn").onclick=()=>{
+  const blob=new Blob([JSON.stringify(lastResult||{},null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="commercepulse-campaign.json";a.click();URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>

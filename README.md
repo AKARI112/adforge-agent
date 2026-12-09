@@ -1,0 +1,180 @@
+# CommercePulse AI (`commercepulse-agent`)
+
+An autonomous e-commerce & marketing operations AI agent that helps online
+stores analyze products, research market angles, store brand identity
+guidelines, and generate high-converting **bilingual (Arabic & English)**
+product listings, ad copy, and short-form video scripts.
+
+It runs fully offline in mock mode (`LLM_PROVIDER=mock`, the default), and can
+use **Anthropic Claude** or **OpenAI / Codex-compatible** providers via `.env`.
+
+## ملخص بالعربية
+
+**CommercePulse AI** وكيل ذكاء اصطناعي مستقل لعمليات التجارة الإلكترونية
+والتسويق. يحلّل المنتجات (التموضع، نقاط القوة، شرائح الأسعار، وآلام العملاء)،
+ويحفظ هوية علامتك التجارية (النبرة، الجمهور، الكلمات الممنوعة، الأسلوب
+البصري) في قاعدة بيانات SQLite محلية، ثم يولّد أوصاف منتجات محسّنة لمحركات
+البحث وإعلانات Meta وTikTok وسيناريوهات فيديو قصيرة بالعربية والإنجليزية.
+يعمل بالكامل دون اتصال في وضع `mock`، ويمكن ربطه بـ Anthropic Claude أو
+OpenAI عبر ملف `.env`. يتضمن لوحة تحكم ويب تدعم العربية (RTL) والإنجليزية
+(LTR)، وواجهة سطر أوامر، وخادم MCP للربط مع Claude Code.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    CLI[CLI<br/>src/cli.py] --> Agent
+    Web[Web Dashboard + REST API<br/>src/web/app.py] --> Agent
+    MCP[MCP stdio server<br/>src/mcp_server.py] --> Agent
+    Agent[Agent Engine<br/>Plan → Execute Tools → Self-Critique → Final] --> LLM{LLM Provider<br/>mock / anthropic / openai}
+    Agent --> BM[brand_memory<br/>SQLite data/brand_memory.db]
+    Agent --> PA[product_analyzer<br/>positioning · USP · pricing · pain points]
+    Agent --> CG[campaign_generator<br/>bilingual AR/EN SEO · Meta/TikTok ads · video scripts]
+    Agent --> EB[export_bundle<br/>outputs/*.md + *.json]
+```
+
+## Project structure
+
+```text
+commercepulse-agent/
+├── pyproject.toml
+├── requirements.txt
+├── .env.example
+├── src/
+│   ├── config.py            # Settings from .env
+│   ├── cli.py               # Typer CLI
+│   ├── mcp_server.py        # MCP stdio server (official mcp SDK)
+│   ├── agent/
+│   │   ├── engine.py        # Tool-calling loop + self-critique
+│   │   └── llm.py           # mock / anthropic / openai providers
+│   ├── tools/
+│   │   ├── brand_memory.py  # SQLite brand profiles
+│   │   ├── product_analyzer.py
+│   │   ├── campaign_generator.py
+│   │   └── export_bundle.py
+│   └── web/
+│       ├── app.py           # FastAPI backend
+│       └── static/index.html# RTL/LTR dashboard (AR/EN toggle)
+├── tests/                   # pytest: agent loop, SQLite, tools, FastAPI
+├── data/                    # brand_memory.db lives here (git-ignored)
+└── outputs/                 # exported bundles (git-ignored)
+```
+
+## Quickstart
+
+Requires Python 3.11+.
+
+```bash
+git clone <your-repo-url> commercepulse-agent
+cd commercepulse-agent
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env        # defaults to LLM_PROVIDER=mock (offline)
+
+# Run the test suite
+python -m pytest -q
+
+# Start the web dashboard
+PYTHONPATH=src uvicorn web.app:app --host 127.0.0.1 --port 8000
+# → open http://127.0.0.1:8000  (health check: http://127.0.0.1:8000/health)
+```
+
+### Live LLM providers
+
+Edit `.env`:
+
+```dotenv
+# Anthropic Claude
+LLM_PROVIDER=anthropic
+ANTHROPIC_API_KEY=sk-ant-...
+MODEL_NAME=claude-3-5-sonnet-latest
+
+# — or — OpenAI / Codex-compatible
+LLM_PROVIDER=openai
+OPENAI_API_KEY=sk-...
+MODEL_NAME=gpt-4o-mini
+# OPENAI_BASE_URL=https://your-compatible-endpoint/v1
+```
+
+Never commit your real `.env` (it is git-ignored).
+
+## CLI usage
+
+```bash
+export PYTHONPATH=src
+
+# Save a brand profile
+python -m cli brand save "Noor Beauty" --tone "warm, premium" \
+  --audience "women 25-40 in Saudi Arabia" --forbidden "cheap,guaranteed cure"
+python -m cli brand list
+
+# Run the full agent loop (structured JSON output)
+python -m cli run "Vitamin C Glow Serum" \
+  --description "Brightening serum for sensitive skin" \
+  --brand "Noor Beauty" --price 39 --export
+
+# Serve the dashboard
+python -m cli serve --host 127.0.0.1 --port 8000
+```
+
+## REST API
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/` | Web dashboard (RTL/LTR, Arabic/English toggle) |
+| `GET` | `/health` | Health check |
+| `GET` | `/api/brands` | List saved brand profiles |
+| `POST` | `/api/brand` | Save/update a brand profile |
+| `GET` | `/api/brand/{brand_name}` | Get one brand profile |
+| `POST` | `/api/run` | Run the agent on a product |
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/run \
+  -H 'Content-Type: application/json' \
+  -d '{"product_name":"Vitamin C Glow Serum",
+       "description":"Brightening serum for sensitive skin",
+       "brand_name":"Noor Beauty","price":39,"export":true}'
+```
+
+The response contains the plan, step-by-step tool logs, product analysis,
+bilingual campaign (SEO copy, Meta/TikTok ads, video scripts), the
+self-critique result, and export paths when `export` is `true`.
+
+## MCP server
+
+Expose the tools to Claude Code or any MCP client over stdio. Example
+configuration (adjust the absolute path):
+
+```json
+{
+  "mcpServers": {
+    "commercepulse": {
+      "command": "/absolute/path/to/commercepulse-agent/.venv/bin/python",
+      "args": ["-m", "mcp_server"],
+      "env": {
+        "PYTHONPATH": "/absolute/path/to/commercepulse-agent/src",
+        "LLM_PROVIDER": "mock"
+      }
+    }
+  }
+}
+```
+
+Tools exposed: `save_brand_profile`, `get_brand_profile`,
+`analyze_product_tool`, `generate_campaign_tool`, `run_agent_tool`,
+`export_campaign_bundle`.
+
+## Testing
+
+```bash
+source .venv/bin/activate
+python -m pytest -q
+```
+
+Tests cover the agent loop, SQLite brand memory, tool execution, and the
+FastAPI endpoints — all offline in mock mode.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
