@@ -1,14 +1,21 @@
-"""LLM providers: Anthropic Claude, OpenAI/Codex-compatible, and offline mock.
+"""LLM providers: Anthropic, OpenAI/Codex-compatible, Ollama, offline mock.
 
-Selected via ``LLM_PROVIDER`` (mock | anthropic | openai) in ``.env``.
+Selected via ``LLM_PROVIDER`` (mock | anthropic | openai | ollama) in ``.env``.
 Live SDKs are imported lazily so mock mode needs no API credits or keys.
 """
 from __future__ import annotations
 
+import asyncio
+
 from config import Settings
 
 
-class MockLLM:
+class _AsyncMixin:
+    async def complete_async(self, prompt: str, system: str = "") -> str:
+        return await asyncio.to_thread(self.complete, prompt, system)
+
+
+class MockLLM(_AsyncMixin):
     """Deterministic offline provider used for tests and dry runs."""
 
     name = "mock"
@@ -22,7 +29,7 @@ class MockLLM:
         )
 
 
-class AnthropicLLM:
+class AnthropicLLM(_AsyncMixin):
     name = "anthropic"
 
     def __init__(self, settings: Settings) -> None:
@@ -45,7 +52,7 @@ class AnthropicLLM:
         )
 
 
-class OpenAILLM:
+class OpenAILLM(_AsyncMixin):
     """OpenAI and Codex-compatible endpoints (optional OPENAI_BASE_URL)."""
 
     name = "openai"
@@ -76,6 +83,29 @@ class OpenAILLM:
         return response.choices[0].message.content or ""
 
 
+class OllamaLLM(_AsyncMixin):
+    """Local Ollama server via its OpenAI-compatible endpoint."""
+
+    name = "ollama"
+
+    def __init__(self, settings: Settings) -> None:
+        from openai import OpenAI  # lazy import
+
+        self._client = OpenAI(api_key="ollama", base_url=settings.ollama_base_url)
+        self._model = settings.ollama_model or settings.model_name or "llama3.1"
+
+    def complete(self, prompt: str, system: str = "") -> str:
+        response = self._client.chat.completions.create(
+            model=self._model,
+            messages=[
+                {"role": "system",
+                 "content": system or "You are CommercePulse AI, an e-commerce marketing agent."},
+                {"role": "user", "content": prompt},
+            ],
+        )
+        return response.choices[0].message.content or ""
+
+
 def get_llm_provider(settings: Settings | None = None):
     settings = settings or Settings.from_env()
     provider = settings.llm_provider
@@ -83,6 +113,8 @@ def get_llm_provider(settings: Settings | None = None):
         return AnthropicLLM(settings)
     if provider == "openai":
         return OpenAILLM(settings)
+    if provider == "ollama":
+        return OllamaLLM(settings)
     if provider in ("mock", "", "dry-run", "dry_run"):
         return MockLLM()
-    raise ValueError(f"Unknown LLM_PROVIDER: {provider!r} (use mock|anthropic|openai)")
+    raise ValueError(f"Unknown LLM_PROVIDER: {provider!r} (use mock|anthropic|openai|ollama)")

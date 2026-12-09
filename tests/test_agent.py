@@ -23,7 +23,7 @@ def test_agent_loop_end_to_end(tmp_path):
         product_name="Vitamin C Glow Serum",
         description="Brightening serum for sensitive skin.",
         brand_profile={
-            "brand_name": "Noor Beauty",
+            "brand_name": "Test Brand",
             "tone": "warm",
             "target_audience": "women 25-40",
             "forbidden_words": ["cheap"],
@@ -50,7 +50,7 @@ def test_agent_loop_end_to_end(tmp_path):
     assert result["export"]["markdown_path"].endswith(".md")
     json.dumps(result, ensure_ascii=False)  # fully JSON-serialisable
     # Brand profile was persisted by the loop.
-    assert agent.brand_memory.get("Noor Beauty") is not None
+    assert agent.brand_memory.get("Test Brand") is not None
 
 
 def test_agent_uses_saved_brand_and_defaults(tmp_path):

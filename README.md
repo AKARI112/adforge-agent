@@ -1,12 +1,19 @@
 # CommercePulse AI (`commercepulse-agent`)
 
+[![CI](https://github.com/AKARI112/commercepulse-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/AKARI112/commercepulse-agent/actions/workflows/ci.yml)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 An autonomous e-commerce & marketing operations AI agent that helps online
 stores analyze products, research market angles, store brand identity
 guidelines, and generate high-converting **bilingual (Arabic & English)**
 product listings, ad copy, and short-form video scripts.
 
 It runs fully offline in mock mode (`LLM_PROVIDER=mock`, the default), and can
-use **Anthropic Claude** or **OpenAI / Codex-compatible** providers via `.env`.
+use **Anthropic Claude**, **OpenAI / Codex-compatible**, or local **Ollama** providers via `.env`.
+It also includes a multi-agent Campaign Studio: Strategist → Creative → Critic
+(Evaluator-Optimizer auto-revision), programmatic SVG ad creatives (EN + Arabic RTL),
+UTM links, Meta/Google bulk CSV + ZIP exports, and a ROAS/CTR performance optimizer.
 
 ## ملخص بالعربية
 
@@ -46,11 +53,20 @@ flowchart TD
     CLI[CLI<br/>src/cli.py] --> Agent
     Web[Web Dashboard + REST API<br/>src/web/app.py] --> Agent
     MCP[MCP stdio server<br/>src/mcp_server.py] --> Agent
-    Agent[Agent Engine<br/>Plan → Execute Tools → Self-Critique → Final] --> LLM{LLM Provider<br/>mock / anthropic / openai}
+    Agent[Agent Engine<br/>Plan → Execute Tools → Self-Critique → Final] --> LLM{LLM Provider<br/>mock / anthropic / openai / ollama}
     Agent --> BM[brand_memory<br/>SQLite data/brand_memory.db]
     Agent --> PA[product_analyzer<br/>positioning · USP · pricing · pain points]
     Agent --> CG[campaign_generator<br/>bilingual AR/EN SEO · Meta/TikTok ads · video scripts]
     Agent --> EB[export_bundle<br/>outputs/*.md + *.json]
+    CLI --> Studio[Multi-Agent Studio]
+    Web --> Studio
+    MCP --> Studio
+    Studio --> Strategist --> Creative --> Critic
+    Critic -->|score < 85, auto-revise x2| Creative
+    Critic -->|score >= 85| Finalize[Finalize + SQLite]
+    Finalize --> SVG[SVG Renderer 1:1 / 9:16 / 16:9]
+    Finalize --> Export[CSV / ZIP Exporter]
+    Optimizer[Performance Optimizer<br/>CTR CPC CPA ROAS] --> Creative
 ```
 
 ## Project structure
@@ -66,7 +82,7 @@ commercepulse-agent/
 │   ├── mcp_server.py        # MCP stdio server (official mcp SDK)
 │   ├── agent/
 │   │   ├── engine.py        # Tool-calling loop + self-critique
-│   │   └── llm.py           # mock / anthropic / openai providers
+│   │   └── llm.py           # mock / anthropic / openai / ollama providers
 │   ├── tools/
 │   │   ├── brand_memory.py  # SQLite brand profiles
 │   │   ├── product_analyzer.py
@@ -119,20 +135,43 @@ MODEL_NAME=gpt-4o-mini
 
 Never commit your real `.env` (it is git-ignored).
 
+
+## Campaign Studio (multi-agent)
+
+Zero-API-key bilingual demo in mock mode:
+
+```bash
+PYTHONPATH=src python -m cli init-brand --name "(اسم متجرك)" --colors "#111827,#F59E0B,#2563EB" --lang bilingual
+PYTHONPATH=src python -m cli create --brand examples/brand_kit_bilingual.json \
+  --product "(اسم منتجك)" --brief examples/product_brief.json --budget 1500 \
+  --platforms meta_feed,meta_reels,tiktok,snapchat,google_search --provider mock
+PYTHONPATH=src python -m cli iterate --campaign <campaign_id> --metrics examples/sample_metrics.csv
+PYTHONPATH=src python -m cli export --campaign <campaign_id> --format zip --out ./exports
+PYTHONPATH=src python -m cli serve --port 8000   # Web Campaign Studio
+PYTHONPATH=src python -m cli mcp                 # MCP stdio server
+```
+
+The web studio (dark mode, RTL/LTR toggle) offers a campaign creation form,
+switchable SVG creative gallery (1:1, 9:16, 16:9), ad cards with Critic score
+badges and image/video prompt sections, funnel budget bar, A/B matrix, CSV
+optimizer upload, and ZIP/CSV downloads. MCP tools include `generate_campaign`,
+`audit_ad_copy`, `render_svg_creatives`, and `optimize_campaign_metrics`
+alongside the original brand/product tools. Docker: `docker compose up --build`.
+
 ## CLI usage
 
 ```bash
 export PYTHONPATH=src
 
 # Save a brand profile
-python -m cli brand save "Noor Beauty" --tone "warm, premium" \
+python -m cli brand save "(اسم متجرك)" --tone "warm, premium" \
   --audience "women 25-40 in Saudi Arabia" --forbidden "cheap,guaranteed cure"
 python -m cli brand list
 
 # Run the full agent loop (structured JSON output)
 python -m cli run "Vitamin C Glow Serum" \
   --description "Brightening serum for sensitive skin" \
-  --brand "Noor Beauty" --price 39 --export
+  --brand "(اسم متجرك)" --price 39 --export
 
 # Serve the dashboard
 python -m cli serve --host 127.0.0.1 --port 8000
@@ -154,7 +193,7 @@ curl -X POST http://127.0.0.1:8000/api/run \
   -H 'Content-Type: application/json' \
   -d '{"product_name":"Vitamin C Glow Serum",
        "description":"Brightening serum for sensitive skin",
-       "brand_name":"Noor Beauty","price":39,"export":true}'
+       "brand_name":"(اسم متجرك)","price":39,"export":true}'
 ```
 
 The response contains the plan, step-by-step tool logs, product analysis,

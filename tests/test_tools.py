@@ -29,7 +29,7 @@ def test_product_analyzer_requires_name():
 
 def test_campaign_generator_bilingual_and_forbidden_words():
     brand = BrandProfile(
-        brand_name="Noor Beauty", forbidden_words=["cheap"], target_audience="women 25-40"
+        brand_name="Test Brand", forbidden_words=["cheap"], target_audience="women 25-40"
     )
     campaign = generate_campaign(
         analyze_product("Glow Serum", description="cheap serum for skin", price=29), brand
@@ -45,7 +45,7 @@ def test_campaign_generator_bilingual_and_forbidden_words():
 
 def test_export_bundle_writes_markdown_and_json(tmp_path):
     analysis = analyze_product("Glow Serum", description="serum for skin", price=29)
-    campaign = generate_campaign(analysis, BrandProfile(brand_name="Noor"))
+    campaign = generate_campaign(analysis, BrandProfile(brand_name="Test Brand"))
     result = export_bundle({"analysis": analysis, "campaign": campaign}, tmp_path)
     md = tmp_path / "glow-serum.md"
     js = tmp_path / "glow-serum.json"

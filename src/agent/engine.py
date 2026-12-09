@@ -108,7 +108,9 @@ class CommercePulseAgent:
             f"Summarise the campaign angle for {product_name} in one sentence.",
             system="You are CommercePulse AI, an e-commerce marketing agent.",
         )
-        log(3, "campaign_generator", "ok", f"{len(campaign['ads'])} ads, {len(campaign['video_scripts'])} video scripts (provider={self.llm.name})")
+        log(3, "campaign_generator", "ok",
+            f"{len(campaign['ads'])} ads, {len(campaign['video_scripts'])} "
+            f"video scripts (provider={self.llm.name})")
 
         # 4. self-critique
         critique = self._critique(campaign, brand)

@@ -19,10 +19,15 @@ dependencies = [
     "openai==1.59.7",
     "mcp==1.2.1",
     "anyio==4.7.0",
+    "click==8.1.7",
+    "rich==13.9.4",
+    "jinja2==3.1.5",
+    "aiosqlite==0.20.0",
+    "python-multipart==0.0.20",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest==8.3.4", "httpx==0.28.1"]
+dev = ["pytest==8.3.4", "httpx==0.28.1", "pytest-asyncio==0.24.0", "ruff==0.8.4"]
 
 [project.scripts]
 commercepulse = "cli:app"
@@ -34,6 +39,15 @@ package-dir = { "" = "src" }
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

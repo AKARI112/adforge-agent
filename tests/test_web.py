@@ -29,7 +29,7 @@ def test_brand_and_run_endpoints(tmp_path):
     saved = client.post(
         "/api/brand",
         json={
-            "brand_name": "Noor Beauty",
+            "brand_name": "Test Brand",
             "tone": "warm",
             "target_audience": "women 25-40",
             "forbidden_words": ["cheap"],
@@ -37,8 +37,8 @@ def test_brand_and_run_endpoints(tmp_path):
         },
     )
     assert saved.status_code == 200
-    assert client.get("/api/brand/Noor Beauty").json()["brand"]["tone"] == "warm"
-    assert client.get("/api/brands").json()["brands"][0]["brand_name"] == "Noor Beauty"
+    assert client.get("/api/brand/Test Brand").json()["brand"]["tone"] == "warm"
+    assert client.get("/api/brands").json()["brands"][0]["brand_name"] == "Test Brand"
     assert client.get("/api/brand/Missing").status_code == 404
 
     run = client.post(
@@ -46,7 +46,7 @@ def test_brand_and_run_endpoints(tmp_path):
         json={
             "product_name": "Vitamin C Glow Serum",
             "description": "Brightening serum for sensitive skin.",
-            "brand_name": "Noor Beauty",
+            "brand_name": "Test Brand",
             "price": 39,
             "export": True,
         },

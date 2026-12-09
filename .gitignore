@@ -10,3 +10,5 @@ outputs/
 dist/
 build/
 .DS_Store
+exports/
+*.sqlite*

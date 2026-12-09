@@ -1,0 +1,12 @@
+{
+  "product_name": "(اسم منتجك) | (Your Product Name)",
+  "description": "(وصف منتجك ومواصفاته) | (Your product description and specs)",
+  "price": 99.0,
+  "currency": "SAR",
+  "unique_selling_points": ["(نقطة قوة منتجك 1)", "(Your product USP 1)"],
+  "offer": "(عرضك: مثال خصم أول طلب) | (Your offer: e.g. first-order discount)",
+  "discount_percent": 15,
+  "landing_page_url": "https://example.com/product",
+  "objective": "conversions",
+  "monthly_budget": 1500
+}

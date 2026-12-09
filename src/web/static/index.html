@@ -20,6 +20,13 @@
   pre{white-space:pre-wrap;word-break:break-word;background:#0f172a;border-radius:8px;padding:14px;max-height:480px;overflow:auto}
   .log{padding:8px 10px;border-inline-start:3px solid var(--accent);margin:8px 0;background:#0f172a;border-radius:6px}
   .row{display:flex;gap:10px;flex-wrap:wrap}
+  select{width:100%;padding:10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:var(--text)}
+  .badge{display:inline-block;padding:2px 10px;border-radius:999px;background:#14532d;color:#bbf7d0;font-weight:700}
+  .gallery{display:flex;gap:14px;flex-wrap:wrap}.gallery svg{max-width:300px;height:auto;border-radius:10px}
+  .bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:10px 0}
+  .bar div{display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#0f172a}
+  .variant{border:1px solid #334155;border-radius:10px;padding:12px;margin:10px 0;background:#0f172a}
+  table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #334155;padding:6px;text-align:start}
 </style>
 </head>
 <body>
@@ -30,19 +37,19 @@
 <main>
   <section class="card">
     <h2 data-i18n="brand">Brand profile</h2>
-    <label data-i18n="brandName">Brand name</label><input id="brand_name" value="Noor Beauty">
-    <label data-i18n="tone">Tone</label><input id="tone" value="warm, confident, premium">
-    <label data-i18n="audience">Target audience</label><input id="target_audience" value="women 25-40 in Saudi Arabia and the Gulf">
+    <label data-i18n="brandName">Brand name</label><input id="brand_name" value="(اسم متجرك) | (Your Store Name)">
+    <label data-i18n="tone">Tone</label><input id="tone" value="(نبرة علامتك) | (Your brand tone)">
+    <label data-i18n="audience">Target audience</label><input id="target_audience" value="(جمهورك المستهدف) | (Your target audience)">
     <label data-i18n="forbidden">Forbidden words (comma separated)</label><input id="forbidden_words" value="cheap, guaranteed cure">
-    <label data-i18n="visual">Visual style</label><input id="visual_style" value="bright studio shots, soft shadows, Arabic calligraphy accents">
+    <label data-i18n="visual">Visual style</label><input id="visual_style" value="(أسلوبك البصري) | (Your visual style)">
     <button id="saveBrand" type="button" data-i18n="saveBrand">Save brand</button>
     <div id="brandStatus"></div>
   </section>
   <section class="card">
     <h2 data-i18n="run">Run the agent</h2>
-    <label data-i18n="product">Product name</label><input id="product_name" value="Vitamin C Glow Serum">
+    <label data-i18n="product">Product name</label><input id="product_name" value="(اسم منتجك) | (Your Product Name)">
     <label data-i18n="desc">Product description / specs</label>
-    <textarea id="description" rows="4">Brightening vitamin C serum for sensitive skin. Lightweight, fast-absorbing, fragrance-free.</textarea>
+    <textarea id="description" rows="4">(وصف منتجك ومواصفاته) | (Your product description and specs)</textarea>
     <label data-i18n="price">Base price (USD)</label><input id="price" type="number" value="39" min="0" step="0.01">
     <div class="row">
       <button id="runAgent" type="button" data-i18n="runBtn">Run agent</button>
@@ -60,6 +67,39 @@
       <button id="downloadBtn" class="secondary" type="button" data-i18n="download">Download JSON</button>
     </div>
     <pre id="result">{}</pre>
+  </section>
+
+  <section class="card wide" id="studio">
+    <h2>Campaign Studio | استوديو الحملات</h2>
+    <div class="row">
+      <div style="flex:1;min-width:200px"><label>Budget | الميزانية</label><input id="st_budget" type="number" value="1500"></div>
+      <div style="flex:1;min-width:200px"><label>Language | اللغة</label>
+        <select id="st_lang"><option value="bilingual">Bilingual | ثنائي</option><option value="ar">Arabic | عربي</option><option value="en">English</option></select></div>
+      <div style="flex:1;min-width:200px"><label>Platforms | المنصات</label>
+        <input id="st_platforms" value="meta_feed,meta_reels,tiktok,snapchat,google_search"></div>
+      <div style="flex:1;min-width:200px"><label>Offer | العرض</label><input id="st_offer" value="(عرضك) | (Your offer)"></div>
+    </div>
+    <div class="row">
+      <button id="createCampaign" type="button">Create campaign | إنشاء حملة</button>
+      <button id="dlZip" class="secondary" type="button">Download ZIP</button>
+      <button id="dlMeta" class="secondary" type="button">Meta CSV</button>
+      <button id="dlGoogle" class="secondary" type="button">Google CSV</button>
+    </div>
+    <div id="criticBadge"></div>
+    <h3>SVG Creatives | التصاميم</h3>
+    <div class="row">
+      <button class="secondary svgSize" data-size="square" type="button">1:1</button>
+      <button class="secondary svgSize" data-size="story" type="button">9:16</button>
+      <button class="secondary svgSize" data-size="landscape" type="button">16:9</button>
+    </div>
+    <div class="gallery" id="svgGallery"></div>
+    <h3>Funnel budget | توزيع الميزانية</h3><div class="bar" id="funnelBar"></div>
+    <h3>Ad variants | نسخ الإعلانات</h3><div id="variants"></div>
+    <h3>A/B testing matrix | مصفوفة الاختبار</h3><div id="abMatrix"></div>
+    <h3>Performance optimizer | محسّن الأداء</h3>
+    <input id="metricsFile" type="file" accept=".csv">
+    <button id="runOptimize" class="secondary" type="button">Optimize | تحسين</button>
+    <pre id="optimizeResult">{}</pre>
   </section>
 </main>
 <script>
@@ -95,6 +135,40 @@ $("copyBtn").onclick=()=>navigator.clipboard.writeText(JSON.stringify(lastResult
 $("downloadBtn").onclick=()=>{
   const blob=new Blob([JSON.stringify(lastResult||{},null,2)],{type:"application/json"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="commercepulse-campaign.json";a.click();URL.revokeObjectURL(a.href);
+};
+
+let lastCampaign=null;
+function esc(t){const d=document.createElement("div");d.textContent=t||"";return d.innerHTML}
+$("createCampaign").onclick=async()=>{
+  const body={brand_name:$("brand_name").value,product_name:$("product_name").value,
+    budget:parseFloat($("st_budget").value)||1500,offer:$("st_offer").value,
+    language:$("st_lang").value,
+    platforms:$("st_platforms").value.split(",").map(x=>x.trim()).filter(Boolean)};
+  const r=await fetch("/api/campaigns/create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  lastCampaign=await r.json();
+  $("criticBadge").innerHTML=`<span class="badge">Critic ${lastCampaign.critic.score}/100</span> `+
+    esc((lastCampaign.critic.policy_flags||[]).join("; "));
+  showSvg("square");
+  const colors={TOF:"#38bdf8",MOF:"#a78bfa",BOF:"#f59e0b"};
+  $("funnelBar").innerHTML=Object.entries(lastCampaign.funnel_budget_split).map(([k,v])=>
+    `<div style="width:${v.percent}%;background:${colors[k]}">${k} ${v.percent}%</div>`).join("");
+  $("variants").innerHTML=lastCampaign.variants.map(v=>`<div class="variant">
+    <strong>${esc(v.variant_id)}</strong> <span class="badge">${esc(v.platform)}</span>
+    <p>${esc(v.hook)}<br>${esc(v.primary_text)}<br><em>${esc(v.cta)}</em></p>
+    <details><summary>Image / Video prompts</summary><pre>${esc(JSON.stringify(v.media_prompt,null,2))}\n${esc((v.video_storyboard_beats||[]).join(" → "))}</pre></details>
+    <button class="secondary" onclick="navigator.clipboard.writeText(${JSON.stringify("PLACEHOLDER")}.replace("PLACEHOLDER",this.dataset.copy))" data-copy="${esc(v.primary_text)}" type="button">Copy | نسخ</button></div>`).join("");
+  $("abMatrix").innerHTML="<table><tr><th>Test</th><th>A</th><th>B</th><th>Metric</th></tr>"+
+    lastCampaign.ab_hypotheses.map(h=>`<tr><td>${esc(h.test)}</td><td>${esc(h.a)}</td><td>${esc(h.b)}</td><td>${esc(h.metric)}</td></tr>`).join("")+"</table>";
+};
+function showSvg(size){ if(lastCampaign&&lastCampaign.svgs) $("svgGallery").innerHTML=lastCampaign.svgs[size]||""; }
+document.querySelectorAll(".svgSize").forEach(b=>b.onclick=()=>showSvg(b.dataset.size));
+function dl(path){ if(lastCampaign) window.location=`/api/campaigns/${lastCampaign.campaign_id}/${path}`; }
+$("dlZip").onclick=()=>dl("export.zip"); $("dlMeta").onclick=()=>dl("meta.csv"); $("dlGoogle").onclick=()=>dl("google.csv");
+$("runOptimize").onclick=async()=>{
+  const f=$("metricsFile").files[0]; if(!f) return;
+  const fd=new FormData(); fd.append("file",f);
+  const r=await fetch("/api/optimize",{method:"POST",body:fd});
+  $("optimizeResult").textContent=JSON.stringify(await r.json(),null,2);
 };
 </script>
 </body>
